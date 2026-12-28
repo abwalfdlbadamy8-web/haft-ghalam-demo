@@ -1,11 +1,22 @@
+# ---------- داده‌های محلی و حساس ----------
 .env
 .env.local
 server/data/db.json
 server/data/backups/
 server/data/.secret
 server/data/app.log*
-server/uploads/*
-!server/uploads/.gitkeep
-node_modules/
-preview/
+server/uploads/
 *.log
+
+# ---------- خروجی‌های تولیدشده ----------
+preview/
+node_modules/
+dist/
+build/
+coverage/
+
+# ---------- سیستم ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

@@ -22,13 +22,13 @@ const store = require("./lib/store");
 const auth = require("./lib/auth");
 
 const ROOT = path.join(__dirname, "..");                 // ریشهٔ سایت
-const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, "uploads");
+const UPLOAD_DIR = store.ensureDir(process.env.UPLOAD_DIR || path.join(__dirname, "uploads"), "haft-ghalam-uploads");
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || "0.0.0.0";
 const MAX_BODY = Number(process.env.MAX_BODY_MB || 10) * 1024 * 1024;
 const LOG_FILE = path.join(store.DATA_DIR, "app.log");
 
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
 store.load();
 
 /* ---------- لاگ ---------- */
@@ -168,7 +168,7 @@ async function handleApi(req, res, url) {
 
   /* --- سلامت --- */
   if (p === "/health") {
-    return json(res, 200, { ok: true, service: "haft-ghalam", version: "2.3.0", time: new Date().toISOString(), products: store.get().products.length });
+    return json(res, 200, { ok: true, service: "haft-ghalam", version: "2.4.0", time: new Date().toISOString(), products: store.get().products.length });
   }
 
   /* --- دادهٔ عمومی برای فروشگاه (اسکریپت sync) --- */

@@ -1,9 +1,28 @@
 /* هفت قلم — لایهٔ ذخیره‌سازی سرور (فایل JSON، بدون هیچ وابستگی بیرونی) */
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 const crypto = require("crypto");
 
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "..", "data");
+
+/* ---------- انتخاب پوشهٔ نوشتنی ----------
+   روی پلتفرم‌هایی مثل Render (پلن رایگان) پوشهٔ /data وجود ندارد یا قابل نوشتن نیست.
+   در آن صورت به پوشهٔ موقت سیستم برمی‌گردیم تا سرور کرش نکند. */
+function ensureDir(preferred, fallbackName) {
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    fs.accessSync(preferred, fs.constants.W_OK);
+    return preferred;
+  } catch (e) {
+    const fb = path.join(os.tmpdir(), fallbackName || "haft-ghalam");
+    try { fs.mkdirSync(fb, { recursive: true }); } catch {}
+    console.warn(`⚠️  «${preferred}» قابل نوشتن نیست (${e.code}) → استفاده از پوشهٔ موقت: ${fb}`);
+    console.warn("    داده‌ها با ری‌استارت پاک می‌شوند؛ برای فروشگاه واقعی یک دیسک پایدار وصل کنید.");
+    return fb;
+  }
+}
+
+const DATA_DIR = ensureDir(process.env.DATA_DIR || path.join(__dirname, "..", "data"), "haft-ghalam-data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const SEED_FILE = path.join(DATA_DIR, "seed.json");
 // دادهٔ نمونه‌ای که همراه پروژه می‌آید (برای استقرار روی پلتفرم‌هایی مثل Render/Liara
@@ -147,4 +166,4 @@ function publicBoot() {
   };
 }
 
-module.exports = { load, save, flush, backup, get, nextId, publicDoc, publicBoot, hashPassword, verifyPassword, getSecret, DATA_DIR, DB_FILE };
+module.exports = { load, save, flush, backup, get, nextId, publicDoc, publicBoot, hashPassword, verifyPassword, getSecret, ensureDir, DATA_DIR, DB_FILE };

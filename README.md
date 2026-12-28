@@ -1,67 +1,102 @@
-# هفت قلم — فروشگاه لوازم آرایشی و بهداشتی
+# هفت قلم — قالب پایه فروشگاه لوازم آرایشی و بهداشتی
 
-سایت کامل + پنل مدیریت ۳۱ بخش + سرور Node.js **بدون هیچ وابستگی**.
+این پکیج، کد پایه و بخش‌های ثابت یک فروشگاه اینترنتی فارسی/راست‌چین به نام **هفت قلم** است. بدون بک‌اند اجرا می‌شود و برای توسعه بعدی آماده است.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abwalfdlbadamy8-web/haft-ghalam-demo)
+## ساختار فایل‌ها
 
-| | |
-|---|---|
-| 🌐 **پیش‌نمایش آنلاین (نمایشی)** | <https://abwalfdlbadamy8-web.github.io/haft-ghalam-demo/> |
-| 🛠️ **پنل مدیریت** | `/admin.html` — `admin` / `1234` |
-| 📚 **راهنما** | [README-DEPLOY.md](README-DEPLOY.md) · [docs/HOSTING.md](docs/HOSTING.md) · [docs/DOMAINS.md](docs/DOMAINS.md) |
+```text
+haft-ghalam/
+├─ index.html          صفحه اصلی: هیرو، دسته‌ها، پرفروش‌ها، تخفیف‌ها، ویژگی‌ها
+├─ shop.html           فروشگاه: فیلتر دسته، جستجو، مرتب‌سازی، صفحه‌بندی
+├─ product.html        جزئیات کالا: گالری، گزینه‌ها، تب‌ها، کالاهای مرتبط
+├─ cart.html           سبد خرید و جمع نهایی
+├─ login.html          ورود / ثبت‌نام (نمایشی)
+├─ admin.html          پنل مدیریت (دمو: admin / 1234)
+├─ brand-kit.html      کیت برند: نسخه‌های لوگو، پالت، آیکون‌ها
+├─ assets/
+│  ├─ css/style.css    همه استایل‌ها و متغیرهای رنگ/برند
+│  ├─ fonts/           فونت Vazirmatn (متغیر) + لایسنس OFL
+│  ├─ js/config.js     تنظیمات فروشگاه: نام، تلفن، ایمیل، آدرس، هزینه ارسال
+│  ├─ js/data.js       دسته‌ها و محصولات نمونه + تصویر جایگزین آفلاین
+│  ├─ js/cart.js       سبد خرید با localStorage
+│  ├─ js/layout.js     هدر، فوتر، منوی موبایل، کشوی سبد، پیام‌ها
+│  ├─ js/main.js       منطق صفحه‌ها
+│  ├─ js/admin.js      منطق پنل مدیریت
+│  └─ img/brand/       لوگو و فایل‌های برند (فهرست در BRAND.md)
+├─ tools/build_single.py   ساخت نسخهٔ تک‌فایل آفلاین
+├─ preview/                نسخهٔ تک‌فایل آمادهٔ ارسال
+├─ BRAND.md · CREDITS.md · docs/CHANGELOG.md
+└─ README.md · README-SELLER.md
+```
 
-> نسخهٔ GitHub Pages **نمایشی** است: داده در مرورگر (`localStorage`) ذخیره می‌شود.
-> برای فروشگاه واقعی (سفارش و ذخیره روی سرور) با دکمهٔ بالا روی **Render** دیپلوی کنید.
+## اجرا
+
+بدون نصب هیچ چیزی:
+
+- فایل `index.html` را در مرورگر باز کنید؛ یا
+- برای تجربه بهتر (مخصوصاً لینک‌های صفحه‌ها)، از ریشه پکیج اجرا کنید:
+
+```bash
+python3 -m http.server 8000
+```
+
+سپس `http://localhost:8000` را باز کنید.
+
+## شخصی‌سازی سریع
+
+- نام فروشگاه، تلفن، ایمیل، آدرس و هزینه ارسال: `assets/js/config.js`
+- رنگ‌ها و فونت: متغیرهای `:root` در `assets/css/style.css`
+- لوگو: پوشهٔ `assets/img/brand/` (راهنما: `BRAND.md`)
+- دسته‌ها و محصولات: `assets/js/data.js`
+- متن هدر/فوتر و لینک‌ها: `assets/js/layout.js`
+
+## افزودن محصول
+
+در `assets/js/data.js` به آرایه `PRODUCTS` یک آیتم اضافه کنید:
+
+```js
+{ id: 13, name: "نام کالا", brand: "هفت قلم", category: "skin", price: 300000, oldPrice: 0, rating: 4.5, sold: 0, stock: 10, badge: "", desc: "توضیح کوتاه", options: [{ name: "50ml", price: 300000 }] }
+```
+
+- `category` باید یکی از شناسه‌های `CATEGORIES` باشد.
+- اگر `oldPrice` بزرگ‌تر از `price` باشد، درصد تخفیف خودکار نمایش داده می‌شود.
+- اگر `stock` صفر باشد، کالا ناموجود نشان داده می‌شود.
+- برای عکس واقعی، فیلد `image` را اضافه کنید و در `productCard` و گالری به‌جای `placeholder(p)` از آن استفاده کنید.
+
+## اتصال به بک‌اند در مرحله بعد
+
+در حال حاضر داده‌ها از `data.js` و سبد از `localStorage` خوانده می‌شود. برای نسخه واقعی:
+
+1. در `data.js` به‌جای آرایه ثابت، از API بخوانید: `fetch('/api/products')`.
+2. در `cart.js` توابع `add/setQty/remove` را به endpointهای سبد وصل کنید.
+3. فرم‌های `login.html` و خبرنامه را به API احراز هویت/خبرنامه وصل کنید.
+4. درگاه پرداخت و نماد اعتماد را در فوتر/تسویه اضافه کنید.
+
+## نکته‌ها
+
+- پروژه کاملاً آفلاین کار می‌کند؛ عکس‌ها به‌صورت خودکار SVG جایگزین ساخته می‌شوند.
+- همه صفحه‌ها راست‌چین و واکنش‌گرا هستند.
+- سبد خرید و فرم‌ها در این نسخه نمایشی‌اند و داده‌ای به سرور ارسال نمی‌کنند.
+
+## برند و لوگو
+
+لوگوی نهایی در `assets/img/brand/` قرار دارد و در هدر، فوتر، صفحهٔ محصول، پنل مدیریت و فاوآیکون استفاده می‌شود.
+راهنمای کامل فایل‌ها، پالت و کاربردها: `BRAND.md`.
+
 
 ---
 
-## اجرای محلی (۳۰ ثانیه)
+## اجرای نسخهٔ واقعی (با سرور)
+
+این نسخه علاوه بر حالت استاتیک، یک سرور Node.js بدون وابستگی دارد:
 
 ```bash
 node server/index.js
-# سایت:  http://localhost:8080
-# پنل:   http://localhost:8080/admin.html   (admin / 1234)
-node server/test/api-test.js   # ۲۲ تست API
+# سایت: http://localhost:8080      پنل: http://localhost:8080/admin.html
+node server/test/api-test.js        # ۲۲ تست خودکار API
 ```
 
-بدون `npm install` — صفر وابستگی.
+راهنمای کامل استقرار (VPS، Docker، PM2، دامنه، SSL، پشتیبان‌گیری، درگاه پرداخت):
+**[README-DEPLOY.md](README-DEPLOY.md)**
 
----
-
-## دیپلوی روی Render (دکمهٔ بالا)
-
-دکمهٔ *Deploy to Render* فایل `render.yaml` را می‌خواند و این‌ها را می‌سازد:
-
-- سرویس وب Node (start: `node server/index.js`، health: `/api/health`)
-- **دیسک ۱ گیگابایتی** روی `/data` (وگرنه داده با هر ری‌استارت پاک می‌شود)
-- متغیرها: `SITE_URL=https://haftqalamcosmetics.com` · `NODE_ENV` · `DATA_DIR` · `UPLOAD_DIR` · `JWT_SECRET` (تصادفی)
-
-بعد از دیپلوی: **Settings → Custom Domains** و افزودن `haftqalamcosmetics.com`، `www`، `haftqalamcosmetics.ir`
-(رکوردهای DNS را همان صفحه نشان می‌دهد).
-
-**اگر کارت بین‌المللی ندارید:** در `render.yaml` مقدار `plan: starter` را به `plan: free` تغییر دهید و
-بلوک `disk:` را حذف کنید — سایت بالا می‌آید ولی داده پایدار نیست (مناسب فقط برای دمو).
-گزینهٔ ریالی و ایرانی: [docs/HOSTING.md](docs/HOSTING.md) → لیارا (`liara.json` آماده است).
-
----
-
-## چه چیزی داخل است؟
-
-```
-index.html shop.html product.html cart.html login.html blog.html 404.html admin.html brand-kit.html
-assets/        css · js (سایت + پنل ۳۱ بخش) · فونت وزیرمتن · لوگو
-server/        index.js · lib/{store,auth}.js · test/api-test.js · data/seed.json
-scripts/       install-service.sh · setup-domains.sh · backup.sh · push-to-github.sh · deploy-render.sh
-deploy/        nginx.conf.example
-Dockerfile · docker-compose.yml · ecosystem.config.cjs · liara.json · render.yaml · Procfile
-docs/          ADMIN-GUIDE · HOSTING · DOMAINS · GITHUB-RENDER · DEPLOY-STATUS
-```
-
-## امنیت
-
-- رمزها با **scrypt + salt**، ورود با **JWT** (HS256) + کوکی HttpOnly
-- محدودیت نرخ روی ورود/سفارش/دیدگاه، بلاک `.env` و `server/`، ضد path traversal
-- محاسبهٔ قیمت و تخفیف **در سرور**
-- `db.json` / `uploads` / `.secret` در `.gitignore` هستند (هیچ داده‌ای در ریپو نیست)
-
-> ⚠️ رمز پیش‌فرض `admin` / `1234` را بعد از دیپلوی فوراً عوض کنید.
+راهنمای ۳۱ بخش پنل مدیریت: **[docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md)**
