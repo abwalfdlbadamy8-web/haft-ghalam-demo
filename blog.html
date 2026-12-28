@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>وبلاگ هفت قلم — راهنمای زیبایی و مراقبت</title>
+  <meta name="description" content="مقالات آموزشی هفت قلم دربارهٔ مراقبت پوست، آرایش و روتین زیبایی.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
+  <meta name="theme-color" content="#211a1c">
+  <link rel="canonical" href="https://haftqalamcosmetics.com/blog.html">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="هفت قلم">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haftqalamcosmetics.com/blog.html">
+  <meta property="og:title" content="وبلاگ هفت قلم — راهنمای زیبایی و مراقبت">
+  <meta property="og:description" content="مقالات آموزشی هفت قلم دربارهٔ مراقبت پوست، آرایش و روتین زیبایی.">
+  <meta property="og:image" content="https://haftqalamcosmetics.com/assets/img/brand/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="وبلاگ هفت قلم — راهنمای زیبایی و مراقبت">
+  <meta name="twitter:description" content="مقالات آموزشی هفت قلم دربارهٔ مراقبت پوست، آرایش و روتین زیبایی.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .blog-wrap{max-width:1000px;margin:0 auto;padding:26px 18px 60px}
+    .post-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+    .post-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);transition:.18s}
+    .post-card:hover{transform:translateY(-2px);border-color:#e7c9c4}
+    .post-card h2{font-size:16px;margin:0 0 8px}
+    .post-card p{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 12px}
+    .post-meta{font-size:11.5px;color:var(--muted);display:flex;gap:10px;margin-bottom:8px}
+    .article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+    .article h1{font-size:22px;margin:0 0 10px}
+    .article .body{line-height:2.1;font-size:14px;color:#3c3236;white-space:pre-line}
+    .article .back{display:inline-block;margin-bottom:16px;font-size:12.5px}
+    .empty-blog{padding:40px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="blog-wrap">
+    <div id="blog-root"><div class="empty-blog">در حال بارگذاری…</div></div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/js/api-boot.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById("blog-root");
+      const qs = new URLSearchParams(location.search);
+      const slug = qs.get("post");
+
+      function posts() {
+        const boot = window.__HG_BOOT__;
+        if (boot && Array.isArray(boot.blog) && boot.blog.length) return boot.blog.filter(p => p.status === "published");
+        try {
+          const db = JSON.parse(localStorage.getItem("haftghalam_db_v2") || "null");
+          if (db && Array.isArray(db.blog)) return db.blog.filter(p => p.status === "published");
+        } catch (e) {}
+        return [];
+      }
+
+      const list = posts();
+
+      if (slug) {
+        const p = list.find(x => x.slug === slug);
+        if (!p) { root.innerHTML = `<div class="empty-blog">مقاله پیدا نشد. <a href="blog.html">فهرست مقاله‌ها</a></div>`; return; }
+        document.title = (p.metaTitle || p.title) + " | هفت قلم";
+        const md = document.querySelector('meta[name="description"]');
+        if (md) md.setAttribute("content", p.metaDesc || p.excerpt || "");
+        root.innerHTML = `<article class="article"><a class="back" href="blog.html">→ همهٔ مقاله‌ها</a>
+          <h1>${esc(p.title)}</h1>
+          <div class="post-meta"><span>${esc(p.author || "تیم محتوا")}</span><span>${new Date(p.date).toLocaleDateString("fa-IR")}</span></div>
+          <div class="body">${esc(p.body || p.excerpt || "")}</div>
+          <hr style="margin:22px 0;border:0;border-top:1px solid var(--line)">
+          <a class="btn primary" href="shop.html">دیدن محصولات</a></article>`;
+      } else {
+        root.innerHTML = `<h1 style="font-size:22px;margin:0 0 6px">وبلاگ هفت قلم</h1>
+          <p class="muted" style="font-size:13px">راهنما و آموزش‌های مراقبت پوست، آرایش و زیبایی</p>
+          ${list.length ? `<div class="post-grid">${list.map(p => `
+            <a class="post-card" href="blog.html?post=${encodeURIComponent(p.slug)}">
+              <div class="post-meta"><span>${esc(p.author || "تیم محتوا")}</span><span>${new Date(p.date).toLocaleDateString("fa-IR")}</span></div>
+              <h2>${esc(p.title)}</h2>
+              <p>${esc(p.excerpt || (p.body || "").slice(0, 120))}</p>
+              <span class="btn sm">ادامهٔ مطلب</span>
+            </a>`).join("")}</div>`
+            : `<div class="empty-blog">هنوز مقاله‌ای منتشر نشده است.<br><span class="tiny">از پنل مدیریت → «وبلاگ و محتوا» مقاله بسازید.</span></div>`}`;
+      }
+
+      function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    })();
+  </script>
+</body>
+</html>

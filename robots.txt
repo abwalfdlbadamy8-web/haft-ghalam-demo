@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /server/
+Disallow: /api/
+Disallow: /cart.html
+Disallow: /*?*add=
+
+Sitemap: https://haftqalamcosmetics.com/sitemap.xml

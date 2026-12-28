@@ -1,0 +1,24 @@
+{
+  "name": "هفت قلم — فروشگاه لوازم آرایشی و بهداشتی",
+  "short_name": "هفت قلم",
+  "description": "خرید آنلاین لوازم آرایشی و بهداشتی اورجینال با ضمانت اصالت",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf7f4",
+  "theme_color": "#211a1c",
+  "icons": [
+    { "src": "assets/img/brand/icon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "assets/img/brand/icon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "assets/img/brand/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "فروشگاه", "url": "/shop.html" },
+    { "name": "سبد خرید", "url": "/cart.html" },
+    { "name": "پنل مدیریت", "url": "/admin.html" }
+  ]
+}
