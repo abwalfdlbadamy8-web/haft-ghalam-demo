@@ -1,0 +1,169 @@
+# ============================================================================
+#  Nginx — هفت قلم | دو دامنه: haftqalamcosmetics.com (اصلی) + haftqalamcosmetics.ir
+#  نسخهٔ ۲٫۲ — این فایل را در /etc/nginx/sites-available/haft-ghalam بگذارید
+#  سپس:  ln -s ... sites-enabled/  →  nginx -t  →  systemctl reload nginx
+#  توجه: خطوط ssl_certificate قبل از گرفتن گواهی، وجود ندارند.
+#        ابتدا فقط با بلوک پورت ۸۰ (بخش ۱) اجرا کنید، certbot گواهی را می‌سازد.
+# ============================================================================
+
+# ---------- متغیر مشترک برای هدایت .com به .ir ----------
+map $host $hg_redirect_target {
+    default                            "";
+    "haftqalamcosmetics.ir"           "https://haftqalamcosmetics.com";
+    "www.haftqalamcosmetics.ir"       "https://haftqalamcosmetics.com";
+}
+
+# ============================ ۱) پورت ۸۰ ====================================
+server {
+    listen 80;
+    listen [::]:80;
+    server_name haftqalamcosmetics.com www.haftqalamcosmetics.com
+                haftqalamcosmetics.ir www.haftqalamcosmetics.ir;
+
+    # محل چالش certbot (باید روی هر دو دامنه باز باشد)
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    # بقیهٔ درخواست‌ها → https
+    location / {
+        if ($hg_redirect_target != "") {
+            return 301 $hg_redirect_target$request_uri;
+        }
+        return 301 https://haftqalamcosmetics.com$request_uri;
+    }
+}
+
+# ============================ ۲) دامنهٔ اصلی: .ir ============================
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name haftqalamcosmetics.com;
+
+    ssl_certificate     /etc/letsencrypt/live/haftqalamcosmetics.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/haftqalamcosmetics.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+    ssl_stapling on;
+    ssl_stapling_verify on;
+
+    # HSTS — فقط بعد از اینکه همه‌چیز روی https درست کار کرد فعال بماند
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+    client_max_body_size 12m;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml;
+
+    root /var/www/haft-ghalam;
+    index index.html;
+
+    # ---- فایل‌های استاتیک را خود Nginx بدهد ----
+    location ~* \.(png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|css|js|webmanifest)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+        try_files $uri @node;
+    }
+
+    # سرویس‌ورکر و مانیفست: بدون کش طولانی
+    location = /sw.js {
+        add_header Cache-Control "no-cache";
+        try_files $uri @node;
+    }
+
+    # ---- آپلودهای کاربر: طولانی‌تر کش شوند ----
+    location /uploads/ {
+        expires 7d;
+        add_header Cache-Control "public";
+        try_files $uri @node;
+    }
+
+    # ---- API: همیشه پروکسی شود (^~ مانع می‌شود regex زیر آن را بگیرد) ----
+    location ^~ /api/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # ---- بقیهٔ مسیرها (صفحات، 404، ریدایرکت‌ها) → Node ----
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_read_timeout 60s;
+        proxy_connect_timeout 10s;
+    }
+
+    location @node {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # ---- مسدودسازی فایل‌های حساس ----
+    location ~* /(server|\.git|node_modules)/ { deny all; return 404; }
+    location ~ /\.(env|git|secret|ht) { deny all; return 404; }
+    location ~ \.(json|log|md|sh|py|cjs|ya?ml)$ { deny all; return 404; }
+    # (اگر خواستید manifest/دادهٔ عمومی .json سرو شود، این خط را حذف کنید)
+}
+
+# ============ ۳) www دامنهٔ اصلی → بدون www (۳۰۱ یک‌مرحله‌ای) ================
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name www.haftqalamcosmetics.com;
+
+    ssl_certificate     /etc/letsencrypt/live/haftqalamcosmetics.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/haftqalamcosmetics.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    return 301 https://haftqalamcosmetics.com$request_uri;
+}
+
+# ============ ۴) دامنهٔ .com (و www آن) → هدایت ۳۰۱ به .ir ==================
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name haftqalamcosmetics.ir www.haftqalamcosmetics.ir;
+
+    ssl_certificate     /etc/letsencrypt/live/haftqalamcosmetics.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/haftqalamcosmetics.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # چالش تمدید گواهی برای .com هم باز بماند
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    return 301 https://haftqalamcosmetics.com$request_uri;
+}
+
+# ============================================================================
+#  اگر می‌خواهید دامنهٔ اصلی .com باشد (برعکس بالا):
+#  در همهٔ بلوک‌ها haftqalamcosmetics.com ⇄ haftqalamcosmetics.ir را جابه‌جا کنید
+#  و در .env مقدار SITE_URL=https://haftqalamcosmetics.ir بگذارید.
+# ============================================================================

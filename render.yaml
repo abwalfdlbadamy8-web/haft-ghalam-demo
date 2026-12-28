@@ -1,0 +1,29 @@
+# ============================================================================
+#  Render.com — استقرار با GitHub (Blueprints)
+#  این فایل را در ریشهٔ ریپو بگذارید، سپس در Render: New → Blueprint → انتخاب ریپو
+#  نکته: پلن رایگان «دیسک» ندارد و فایل‌سیستمش موقتی است (داده با هر ری‌استارت پاک می‌شود).
+#        برای فروشگاه واقعی، پلن Starter + دیسک ۱ گیگابایتی (حدود ۷ دلار در ماه).
+# ============================================================================
+services:
+  - type: web
+    name: haft-ghalam
+    runtime: node
+    plan: starter
+    buildCommand: echo "no build needed"
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        value: https://haftqalamcosmetics.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /data
+      - key: UPLOAD_DIR
+        value: /data/uploads
+    disk:
+      name: hg-data
+      mountPath: /data
+      sizeGB: 1

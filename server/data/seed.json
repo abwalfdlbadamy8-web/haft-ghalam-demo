@@ -1,0 +1,2060 @@
+{
+ "version": 2,
+ "createdAt": "2026-12-27",
+ "settings": {
+  "name": "هفت قلم",
+  "tagline": "فروشگاه لوازم آرایشی و بهداشتی",
+  "phone": "021-00000000",
+  "email": "info@haftqalamcosmetics.com",
+  "address": "تهران، خیابان نمونه، پلاک ۷",
+  "instagram": "#",
+  "telegram": "#",
+  "whatsapp": "#",
+  "freeShippingThreshold": 500000,
+  "shippingCost": 60000,
+  "currency": "تومان",
+  "lowStockThreshold": 5,
+  "taxRate": 0
+ },
+ "categories": [
+  {
+   "id": "skin",
+   "name": "مراقبت پوست",
+   "icon": "✨",
+   "active": true,
+   "slug": "skin"
+  },
+  {
+   "id": "makeup",
+   "name": "لوازم آرایشی",
+   "icon": "💄",
+   "active": true,
+   "slug": "makeup"
+  },
+  {
+   "id": "hair",
+   "name": "مراقبت مو",
+   "icon": "💇‍♀️",
+   "active": true,
+   "slug": "hair"
+  },
+  {
+   "id": "body",
+   "name": "مراقبت بدن",
+   "icon": "🧴",
+   "active": true,
+   "slug": "body"
+  },
+  {
+   "id": "perfume",
+   "name": "عطر و ادکلن",
+   "icon": "🌸",
+   "active": true,
+   "slug": "perfume"
+  },
+  {
+   "id": "tools",
+   "name": "ابزار آرایشی",
+   "icon": "🖌️",
+   "active": true,
+   "slug": "tools"
+  }
+ ],
+ "brands": [
+  {
+   "id": "b1",
+   "name": "هفت قلم",
+   "active": true
+  },
+  {
+   "id": "b2",
+   "name": "لورآل",
+   "active": true
+  },
+  {
+   "id": "b3",
+   "name": "میبلین",
+   "active": true
+  },
+  {
+   "id": "b4",
+   "name": "سینره",
+   "active": true
+  },
+  {
+   "id": "b5",
+   "name": "اردن",
+   "active": false
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "name": "سرم ویتامین C روشن‌کننده",
+   "brand": "هفت قلم",
+   "category": "skin",
+   "price": 485000,
+   "oldPrice": 620000,
+   "stock": 12,
+   "lowStock": 5,
+   "badge": "پرفروش",
+   "desc": "سرم سبک و زودجذب برای روشن‌تر و شفاف‌تر شدن پوست.",
+   "options": [
+    {
+     "name": "30ml",
+     "price": 485000
+    },
+    {
+     "name": "50ml",
+     "price": 720000
+    }
+   ],
+   "rating": 4.8,
+   "sold": 320,
+   "views": 3520,
+   "slug": "سرم-ویتامین-c-روشنکننده",
+   "metaTitle": "سرم ویتامین C روشن‌کننده | هفت قلم",
+   "metaDesc": "سرم سبک و زودجذب برای روشن‌تر و شفاف‌تر شدن پوست.",
+   "alt": "تصویر سرم ویتامین C روشن‌کننده",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-10-28"
+  },
+  {
+   "id": 2,
+   "name": "کرم مرطوب‌کننده آبرسان",
+   "brand": "هفت قلم",
+   "category": "skin",
+   "price": 390000,
+   "oldPrice": 0,
+   "stock": 20,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "مرطوب‌کننده روزانه با بافت سبک و بدون چربی.",
+   "options": [
+    {
+     "name": "50ml",
+     "price": 390000
+    }
+   ],
+   "rating": 4.6,
+   "sold": 210,
+   "views": 2347,
+   "slug": "کرم-مرطوبکننده-آبرسان",
+   "metaTitle": "کرم مرطوب‌کننده آبرسان | هفت قلم",
+   "metaDesc": "مرطوب‌کننده روزانه با بافت سبک و بدون چربی.",
+   "alt": "تصویر کرم مرطوب‌کننده آبرسان",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-10-31"
+  },
+  {
+   "id": 3,
+   "name": "رژ لب مات ماندگار",
+   "brand": "هفت قلم",
+   "category": "makeup",
+   "price": 285000,
+   "oldPrice": 340000,
+   "stock": 8,
+   "lowStock": 5,
+   "badge": "تخفیف",
+   "desc": "رژ لب مات با پوشش یکدست و ماندگاری بالا.",
+   "options": [
+    {
+     "name": "قرمز",
+     "price": 285000
+    },
+    {
+     "name": "نود",
+     "price": 285000
+    },
+    {
+     "name": "صورتی",
+     "price": 295000
+    }
+   ],
+   "rating": 4.7,
+   "sold": 540,
+   "views": 6014,
+   "slug": "رژ-لب-مات-ماندگار",
+   "metaTitle": "رژ لب مات ماندگار | هفت قلم",
+   "metaDesc": "رژ لب مات با پوشش یکدست و ماندگاری بالا.",
+   "alt": "تصویر رژ لب مات ماندگار",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-03"
+  },
+  {
+   "id": 4,
+   "name": "ریمل حجم‌دهنده",
+   "brand": "هفت قلم",
+   "category": "makeup",
+   "price": 320000,
+   "oldPrice": 0,
+   "stock": 0,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "ریمل با برس فیبری برای حجم و حالت مژه‌ها.",
+   "options": [
+    {
+     "name": "مشکی",
+     "price": 320000
+    }
+   ],
+   "rating": 4.5,
+   "sold": 180,
+   "views": 2091,
+   "slug": "ریمل-حجمدهنده",
+   "metaTitle": "ریمل حجم‌دهنده | هفت قلم",
+   "metaDesc": "ریمل با برس فیبری برای حجم و حالت مژه‌ها.",
+   "alt": "تصویر ریمل حجم‌دهنده",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-06"
+  },
+  {
+   "id": 5,
+   "name": "شامپو بدون سولفات",
+   "brand": "هفت قلم",
+   "category": "hair",
+   "price": 265000,
+   "oldPrice": 310000,
+   "stock": 25,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "شامپوی ملایم برای موهای خشک و رنگ‌شده.",
+   "options": [
+    {
+     "name": "250ml",
+     "price": 265000
+    },
+    {
+     "name": "400ml",
+     "price": 390000
+    }
+   ],
+   "rating": 4.4,
+   "sold": 150,
+   "views": 1798,
+   "slug": "شامپو-بدون-سولفات",
+   "metaTitle": "شامپو بدون سولفات | هفت قلم",
+   "metaDesc": "شامپوی ملایم برای موهای خشک و رنگ‌شده.",
+   "alt": "تصویر شامپو بدون سولفات",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-09"
+  },
+  {
+   "id": 6,
+   "name": "ماسک مو ترمیم‌کننده",
+   "brand": "هفت قلم",
+   "category": "hair",
+   "price": 340000,
+   "oldPrice": 0,
+   "stock": 10,
+   "lowStock": 5,
+   "badge": "جدید",
+   "desc": "ماسک مغذی برای نرم و ابریشمی شدن مو.",
+   "options": [
+    {
+     "name": "200ml",
+     "price": 340000
+    }
+   ],
+   "rating": 4.7,
+   "sold": 95,
+   "views": 1230,
+   "slug": "ماسک-مو-ترمیمکننده",
+   "metaTitle": "ماسک مو ترمیم‌کننده | هفت قلم",
+   "metaDesc": "ماسک مغذی برای نرم و ابریشمی شدن مو.",
+   "alt": "تصویر ماسک مو ترمیم‌کننده",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-12"
+  },
+  {
+   "id": 7,
+   "name": "لوسیون بدن",
+   "brand": "هفت قلم",
+   "category": "body",
+   "price": 210000,
+   "oldPrice": 260000,
+   "stock": 2,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "لوسیون بدن با جذب سریع و رایحه ملایم.",
+   "options": [
+    {
+     "name": "300ml",
+     "price": 210000
+    }
+   ],
+   "rating": 4.3,
+   "sold": 260,
+   "views": 3082,
+   "slug": "لوسیون-بدن",
+   "metaTitle": "لوسیون بدن | هفت قلم",
+   "metaDesc": "لوسیون بدن با جذب سریع و رایحه ملایم.",
+   "alt": "تصویر لوسیون بدن",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-15"
+  },
+  {
+   "id": 8,
+   "name": "ادکلن زنانه ۵۰ میل",
+   "brand": "هفت قلم",
+   "category": "perfume",
+   "price": 890000,
+   "oldPrice": 1050000,
+   "stock": 6,
+   "lowStock": 5,
+   "badge": "ویژه",
+   "desc": "عطر گلی-میوه‌ای با ماندگاری مناسب برای استفاده روزانه.",
+   "options": [
+    {
+     "name": "50ml",
+     "price": 890000
+    },
+    {
+     "name": "100ml",
+     "price": 1450000
+    }
+   ],
+   "rating": 4.9,
+   "sold": 75,
+   "views": 1084,
+   "slug": "ادکلن-زنانه-۵۰-میل",
+   "metaTitle": "ادکلن زنانه ۵۰ میل | هفت قلم",
+   "metaDesc": "عطر گلی-میوه‌ای با ماندگاری مناسب برای استفاده روزانه.",
+   "alt": "تصویر ادکلن زنانه ۵۰ میل",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-18"
+  },
+  {
+   "id": 9,
+   "name": "براش آرایشی ست ۱۲ عددی",
+   "brand": "هفت قلم",
+   "category": "tools",
+   "price": 450000,
+   "oldPrice": 0,
+   "stock": 18,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "ست براش نرم و باکیفیت برای صورت و چشم.",
+   "options": [
+    {
+     "name": "۱۲ عددی",
+     "price": 450000
+    }
+   ],
+   "rating": 4.6,
+   "sold": 130,
+   "views": 1726,
+   "slug": "براش-آرایشی-ست-۱۲-عددی",
+   "metaTitle": "براش آرایشی ست ۱۲ عددی | هفت قلم",
+   "metaDesc": "ست براش نرم و باکیفیت برای صورت و چشم.",
+   "alt": "تصویر براش آرایشی ست ۱۲ عددی",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-21"
+  },
+  {
+   "id": 10,
+   "name": "ضدآفتاب SPF50",
+   "brand": "هفت قلم",
+   "category": "skin",
+   "price": 375000,
+   "oldPrice": 430000,
+   "stock": 22,
+   "lowStock": 5,
+   "badge": "پرفروش",
+   "desc": "ضدآفتاب سبک با محافظت بالا و بدون سفیدی.",
+   "options": [
+    {
+     "name": "50ml",
+     "price": 375000
+    }
+   ],
+   "rating": 4.8,
+   "sold": 410,
+   "views": 4843,
+   "slug": "ضدآفتاب-spf50",
+   "metaTitle": "ضدآفتاب SPF50 | هفت قلم",
+   "metaDesc": "ضدآفتاب سبک با محافظت بالا و بدون سفیدی.",
+   "alt": "تصویر ضدآفتاب SPF50",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-24"
+  },
+  {
+   "id": 11,
+   "name": "پالت سایه چشم",
+   "brand": "هفت قلم",
+   "category": "makeup",
+   "price": 560000,
+   "oldPrice": 0,
+   "stock": 9,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "پالت سایه با رنگ‌های کاربردی روزانه و مهمانی.",
+   "options": [
+    {
+     "name": "گرم",
+     "price": 560000
+    },
+    {
+     "name": "سرد",
+     "price": 560000
+    }
+   ],
+   "rating": 4.5,
+   "sold": 88,
+   "views": 1338,
+   "slug": "پالت-سایه-چشم",
+   "metaTitle": "پالت سایه چشم | هفت قلم",
+   "metaDesc": "پالت سایه با رنگ‌های کاربردی روزانه و مهمانی.",
+   "alt": "تصویر پالت سایه چشم",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-27"
+  },
+  {
+   "id": 12,
+   "name": "روغن آرگان مو",
+   "brand": "هفت قلم",
+   "category": "hair",
+   "price": 295000,
+   "oldPrice": 350000,
+   "stock": 14,
+   "lowStock": 5,
+   "badge": "",
+   "desc": "روغن سبک برای براقیت و کاهش وز مو.",
+   "options": [
+    {
+     "name": "100ml",
+     "price": 295000
+    }
+   ],
+   "rating": 4.7,
+   "sold": 175,
+   "views": 2332,
+   "slug": "روغن-آرگان-مو",
+   "metaTitle": "روغن آرگان مو | هفت قلم",
+   "metaDesc": "روغن سبک برای براقیت و کاهش وز مو.",
+   "alt": "تصویر روغن آرگان مو",
+   "related": [],
+   "upsell": [],
+   "status": "active",
+   "createdAt": "2026-11-30"
+  }
+ ],
+ "customers": [
+  {
+   "id": 100,
+   "name": "سارا محمدی",
+   "phone": "09121000000",
+   "email": "customer1@mail.ir",
+   "city": "تهران",
+   "createdAt": "2026-08-29",
+   "wallet": 0,
+   "points": 120,
+   "tier": "نقره‌ای",
+   "active": true
+  },
+  {
+   "id": 101,
+   "name": "نگار رضایی",
+   "phone": "09121013457",
+   "email": "customer2@mail.ir",
+   "city": "مشهد",
+   "createdAt": "2026-09-07",
+   "wallet": 120000,
+   "points": 340,
+   "tier": "طلایی",
+   "active": true
+  },
+  {
+   "id": 102,
+   "name": "مریم احمدی",
+   "phone": "09121026914",
+   "email": "customer3@mail.ir",
+   "city": "اصفهان",
+   "createdAt": "2026-09-16",
+   "wallet": 45000,
+   "points": 90,
+   "tier": "برنزی",
+   "active": true
+  },
+  {
+   "id": 103,
+   "name": "الهام کریمی",
+   "phone": "09121040371",
+   "email": "customer4@mail.ir",
+   "city": "شیراز",
+   "createdAt": "2026-09-25",
+   "wallet": 0,
+   "points": 40,
+   "tier": "برنزی",
+   "active": true
+  },
+  {
+   "id": 104,
+   "name": "فاطمه موسوی",
+   "phone": "09121053828",
+   "email": "customer5@mail.ir",
+   "city": "تبریز",
+   "createdAt": "2026-10-04",
+   "wallet": 300000,
+   "points": 610,
+   "tier": "طلایی",
+   "active": true
+  },
+  {
+   "id": 105,
+   "name": "زهرا شریفی",
+   "phone": "09121067285",
+   "email": "customer6@mail.ir",
+   "city": "کرج",
+   "createdAt": "2026-10-13",
+   "wallet": 0,
+   "points": 25,
+   "tier": "برنزی",
+   "active": true
+  },
+  {
+   "id": 106,
+   "name": "پریسا نوری",
+   "phone": "09121080742",
+   "email": "customer7@mail.ir",
+   "city": "رشت",
+   "createdAt": "2026-10-22",
+   "wallet": 80000,
+   "points": 180,
+   "tier": "نقره‌ای",
+   "active": true
+  },
+  {
+   "id": 107,
+   "name": "مینا تهرانی",
+   "phone": "09121094199",
+   "email": "customer8@mail.ir",
+   "city": "اهواز",
+   "createdAt": "2026-10-31",
+   "wallet": 15000,
+   "points": 60,
+   "tier": "برنزی",
+   "active": true
+  }
+ ],
+ "orders": [
+  {
+   "id": 5000,
+   "code": "HG-10420",
+   "customerId": 100,
+   "customer": "سارا محمدی",
+   "phone": "09121000000",
+   "city": "تهران",
+   "items": [
+    {
+     "pid": 1,
+     "qty": 1,
+     "price": 485000
+    },
+    {
+     "pid": 4,
+     "qty": 1,
+     "price": 320000
+    }
+   ],
+   "subtotal": 805000,
+   "discount": 80500,
+   "shippingCost": 0,
+   "total": 724500,
+   "status": "delivered",
+   "payment": {
+    "method": "gateway",
+    "status": "unpaid",
+    "ref": "ZP88112233"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "TRK700001",
+    "status": "تحویل شد"
+   },
+   "note": "لطفاً هدیه بسته‌بندی شود.",
+   "createdAt": "2026-12-27",
+   "updatedAt": "2026-12-27"
+  },
+  {
+   "id": 5001,
+   "code": "HG-10421",
+   "customerId": 101,
+   "customer": "نگار رضایی",
+   "phone": "09121013457",
+   "city": "مشهد",
+   "items": [
+    {
+     "pid": 2,
+     "qty": 2,
+     "price": 390000
+    },
+    {
+     "pid": 5,
+     "qty": 1,
+     "price": 265000
+    }
+   ],
+   "subtotal": 1045000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1045000,
+   "status": "shipped",
+   "payment": {
+    "method": "cod",
+    "status": "paid",
+    "ref": "ZP88112240"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700014",
+    "status": "در مسیر"
+   },
+   "note": "",
+   "createdAt": "2026-12-26",
+   "updatedAt": "2026-12-26"
+  },
+  {
+   "id": 5002,
+   "code": "HG-10422",
+   "customerId": 102,
+   "customer": "مریم احمدی",
+   "phone": "09121026914",
+   "city": "اصفهان",
+   "items": [
+    {
+     "pid": 3,
+     "qty": 3,
+     "price": 285000
+    },
+    {
+     "pid": 6,
+     "qty": 1,
+     "price": 340000
+    }
+   ],
+   "subtotal": 1195000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1195000,
+   "status": "processing",
+   "payment": {
+    "method": "wallet",
+    "status": "paid",
+    "ref": "ZP88112247"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-24",
+   "updatedAt": "2026-12-25"
+  },
+  {
+   "id": 5003,
+   "code": "HG-10423",
+   "customerId": 103,
+   "customer": "الهام کریمی",
+   "phone": "09121040371",
+   "city": "شیراز",
+   "items": [
+    {
+     "pid": 4,
+     "qty": 1,
+     "price": 320000
+    },
+    {
+     "pid": 7,
+     "qty": 1,
+     "price": 210000
+    }
+   ],
+   "subtotal": 530000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 530000,
+   "status": "pending",
+   "payment": {
+    "method": "gateway",
+    "status": "paid",
+    "ref": "ZP88112254"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-23",
+   "updatedAt": "2026-12-24"
+  },
+  {
+   "id": 5004,
+   "code": "HG-10424",
+   "customerId": 104,
+   "customer": "فاطمه موسوی",
+   "phone": "09121053828",
+   "city": "تبریز",
+   "items": [
+    {
+     "pid": 5,
+     "qty": 2,
+     "price": 265000
+    },
+    {
+     "pid": 8,
+     "qty": 1,
+     "price": 890000
+    }
+   ],
+   "subtotal": 1420000,
+   "discount": 142000,
+   "shippingCost": 0,
+   "total": 1278000,
+   "status": "canceled",
+   "payment": {
+    "method": "cod",
+    "status": "refunded",
+    "ref": "ZP88112261"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-21",
+   "updatedAt": "2026-12-23"
+  },
+  {
+   "id": 5005,
+   "code": "HG-10425",
+   "customerId": 105,
+   "customer": "زهرا شریفی",
+   "phone": "09121067285",
+   "city": "کرج",
+   "items": [
+    {
+     "pid": 6,
+     "qty": 3,
+     "price": 340000
+    },
+    {
+     "pid": 9,
+     "qty": 1,
+     "price": 450000
+    }
+   ],
+   "subtotal": 1470000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1470000,
+   "status": "delivered",
+   "payment": {
+    "method": "wallet",
+    "status": "unpaid",
+    "ref": "ZP88112268"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700066",
+    "status": "تحویل شد"
+   },
+   "note": "",
+   "createdAt": "2026-12-19",
+   "updatedAt": "2026-12-21"
+  },
+  {
+   "id": 5006,
+   "code": "HG-10426",
+   "customerId": 106,
+   "customer": "پریسا نوری",
+   "phone": "09121080742",
+   "city": "رشت",
+   "items": [
+    {
+     "pid": 7,
+     "qty": 1,
+     "price": 210000
+    },
+    {
+     "pid": 10,
+     "qty": 1,
+     "price": 375000
+    }
+   ],
+   "subtotal": 585000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 585000,
+   "status": "pending",
+   "payment": {
+    "method": "gateway",
+    "status": "paid",
+    "ref": "ZP88112275"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "لطفاً هدیه بسته‌بندی شود.",
+   "createdAt": "2026-12-18",
+   "updatedAt": "2026-12-20"
+  },
+  {
+   "id": 5007,
+   "code": "HG-10427",
+   "customerId": 107,
+   "customer": "مینا تهرانی",
+   "phone": "09121094199",
+   "city": "اهواز",
+   "items": [
+    {
+     "pid": 8,
+     "qty": 2,
+     "price": 890000
+    },
+    {
+     "pid": 11,
+     "qty": 1,
+     "price": 560000
+    }
+   ],
+   "subtotal": 2340000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 2340000,
+   "status": "shipped",
+   "payment": {
+    "method": "cod",
+    "status": "paid",
+    "ref": "ZP88112282"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700092",
+    "status": "در مسیر"
+   },
+   "note": "",
+   "createdAt": "2026-12-16",
+   "updatedAt": "2026-12-19"
+  },
+  {
+   "id": 5008,
+   "code": "HG-10428",
+   "customerId": 100,
+   "customer": "سارا محمدی",
+   "phone": "09121000000",
+   "city": "تهران",
+   "items": [
+    {
+     "pid": 9,
+     "qty": 3,
+     "price": 450000
+    },
+    {
+     "pid": 12,
+     "qty": 1,
+     "price": 295000
+    }
+   ],
+   "subtotal": 1645000,
+   "discount": 164500,
+   "shippingCost": 0,
+   "total": 1480500,
+   "status": "delivered",
+   "payment": {
+    "method": "wallet",
+    "status": "paid",
+    "ref": "ZP88112289"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700105",
+    "status": "تحویل شد"
+   },
+   "note": "",
+   "createdAt": "2026-12-15",
+   "updatedAt": "2026-12-18"
+  },
+  {
+   "id": 5009,
+   "code": "HG-10429",
+   "customerId": 101,
+   "customer": "نگار رضایی",
+   "phone": "09121013457",
+   "city": "مشهد",
+   "items": [
+    {
+     "pid": 10,
+     "qty": 1,
+     "price": 375000
+    },
+    {
+     "pid": 1,
+     "qty": 1,
+     "price": 485000
+    }
+   ],
+   "subtotal": 860000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 860000,
+   "status": "processing",
+   "payment": {
+    "method": "gateway",
+    "status": "paid",
+    "ref": "ZP88112296"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-13",
+   "updatedAt": "2026-12-17"
+  },
+  {
+   "id": 5010,
+   "code": "HG-10430",
+   "customerId": 102,
+   "customer": "مریم احمدی",
+   "phone": "09121026914",
+   "city": "اصفهان",
+   "items": [
+    {
+     "pid": 11,
+     "qty": 2,
+     "price": 560000
+    },
+    {
+     "pid": 2,
+     "qty": 1,
+     "price": 390000
+    }
+   ],
+   "subtotal": 1510000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1510000,
+   "status": "delivered",
+   "payment": {
+    "method": "cod",
+    "status": "unpaid",
+    "ref": "ZP88112303"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700131",
+    "status": "تحویل شد"
+   },
+   "note": "",
+   "createdAt": "2026-12-11",
+   "updatedAt": "2026-12-15"
+  },
+  {
+   "id": 5011,
+   "code": "HG-10431",
+   "customerId": 103,
+   "customer": "الهام کریمی",
+   "phone": "09121040371",
+   "city": "شیراز",
+   "items": [
+    {
+     "pid": 12,
+     "qty": 3,
+     "price": 295000
+    },
+    {
+     "pid": 3,
+     "qty": 1,
+     "price": 285000
+    }
+   ],
+   "subtotal": 1170000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1170000,
+   "status": "shipped",
+   "payment": {
+    "method": "wallet",
+    "status": "paid",
+    "ref": "ZP88112310"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700144",
+    "status": "در مسیر"
+   },
+   "note": "",
+   "createdAt": "2026-12-10",
+   "updatedAt": "2026-12-14"
+  },
+  {
+   "id": 5012,
+   "code": "HG-10432",
+   "customerId": 104,
+   "customer": "فاطمه موسوی",
+   "phone": "09121053828",
+   "city": "تبریز",
+   "items": [
+    {
+     "pid": 1,
+     "qty": 1,
+     "price": 485000
+    },
+    {
+     "pid": 4,
+     "qty": 1,
+     "price": 320000
+    }
+   ],
+   "subtotal": 805000,
+   "discount": 80500,
+   "shippingCost": 0,
+   "total": 724500,
+   "status": "processing",
+   "payment": {
+    "method": "gateway",
+    "status": "paid",
+    "ref": "ZP88112317"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "لطفاً هدیه بسته‌بندی شود.",
+   "createdAt": "2026-12-08",
+   "updatedAt": "2026-12-13"
+  },
+  {
+   "id": 5013,
+   "code": "HG-10433",
+   "customerId": 105,
+   "customer": "زهرا شریفی",
+   "phone": "09121067285",
+   "city": "کرج",
+   "items": [
+    {
+     "pid": 2,
+     "qty": 2,
+     "price": 390000
+    },
+    {
+     "pid": 5,
+     "qty": 1,
+     "price": 265000
+    }
+   ],
+   "subtotal": 1045000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1045000,
+   "status": "pending",
+   "payment": {
+    "method": "cod",
+    "status": "paid",
+    "ref": "ZP88112324"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-07",
+   "updatedAt": "2026-12-12"
+  },
+  {
+   "id": 5014,
+   "code": "HG-10434",
+   "customerId": 106,
+   "customer": "پریسا نوری",
+   "phone": "09121080742",
+   "city": "رشت",
+   "items": [
+    {
+     "pid": 3,
+     "qty": 3,
+     "price": 285000
+    },
+    {
+     "pid": 6,
+     "qty": 1,
+     "price": 340000
+    }
+   ],
+   "subtotal": 1195000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1195000,
+   "status": "canceled",
+   "payment": {
+    "method": "wallet",
+    "status": "refunded",
+    "ref": "ZP88112331"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-05",
+   "updatedAt": "2026-12-11"
+  },
+  {
+   "id": 5015,
+   "code": "HG-10435",
+   "customerId": 107,
+   "customer": "مینا تهرانی",
+   "phone": "09121094199",
+   "city": "اهواز",
+   "items": [
+    {
+     "pid": 4,
+     "qty": 1,
+     "price": 320000
+    },
+    {
+     "pid": 7,
+     "qty": 1,
+     "price": 210000
+    }
+   ],
+   "subtotal": 530000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 530000,
+   "status": "delivered",
+   "payment": {
+    "method": "gateway",
+    "status": "unpaid",
+    "ref": "ZP88112338"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "TRK700196",
+    "status": "تحویل شد"
+   },
+   "note": "",
+   "createdAt": "2026-12-03",
+   "updatedAt": "2026-12-09"
+  },
+  {
+   "id": 5016,
+   "code": "HG-10436",
+   "customerId": 100,
+   "customer": "سارا محمدی",
+   "phone": "09121000000",
+   "city": "تهران",
+   "items": [
+    {
+     "pid": 5,
+     "qty": 2,
+     "price": 265000
+    },
+    {
+     "pid": 8,
+     "qty": 1,
+     "price": 890000
+    }
+   ],
+   "subtotal": 1420000,
+   "discount": 142000,
+   "shippingCost": 0,
+   "total": 1278000,
+   "status": "pending",
+   "payment": {
+    "method": "cod",
+    "status": "paid",
+    "ref": "ZP88112345"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-12-02",
+   "updatedAt": "2026-12-08"
+  },
+  {
+   "id": 5017,
+   "code": "HG-10437",
+   "customerId": 101,
+   "customer": "نگار رضایی",
+   "phone": "09121013457",
+   "city": "مشهد",
+   "items": [
+    {
+     "pid": 6,
+     "qty": 3,
+     "price": 340000
+    },
+    {
+     "pid": 9,
+     "qty": 1,
+     "price": 450000
+    }
+   ],
+   "subtotal": 1470000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1470000,
+   "status": "shipped",
+   "payment": {
+    "method": "wallet",
+    "status": "paid",
+    "ref": "ZP88112352"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700222",
+    "status": "در مسیر"
+   },
+   "note": "",
+   "createdAt": "2026-11-30",
+   "updatedAt": "2026-12-07"
+  },
+  {
+   "id": 5018,
+   "code": "HG-10438",
+   "customerId": 102,
+   "customer": "مریم احمدی",
+   "phone": "09121026914",
+   "city": "اصفهان",
+   "items": [
+    {
+     "pid": 7,
+     "qty": 1,
+     "price": 210000
+    },
+    {
+     "pid": 10,
+     "qty": 1,
+     "price": 375000
+    }
+   ],
+   "subtotal": 585000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 585000,
+   "status": "delivered",
+   "payment": {
+    "method": "gateway",
+    "status": "paid",
+    "ref": "ZP88112359"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "TRK700235",
+    "status": "تحویل شد"
+   },
+   "note": "لطفاً هدیه بسته‌بندی شود.",
+   "createdAt": "2026-11-29",
+   "updatedAt": "2026-12-06"
+  },
+  {
+   "id": 5019,
+   "code": "HG-10439",
+   "customerId": 103,
+   "customer": "الهام کریمی",
+   "phone": "09121040371",
+   "city": "شیراز",
+   "items": [
+    {
+     "pid": 8,
+     "qty": 2,
+     "price": 890000
+    },
+    {
+     "pid": 11,
+     "qty": 1,
+     "price": 560000
+    }
+   ],
+   "subtotal": 2340000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 2340000,
+   "status": "processing",
+   "payment": {
+    "method": "cod",
+    "status": "paid",
+    "ref": "ZP88112366"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-11-27",
+   "updatedAt": "2026-12-05"
+  },
+  {
+   "id": 5020,
+   "code": "HG-10440",
+   "customerId": 104,
+   "customer": "فاطمه موسوی",
+   "phone": "09121053828",
+   "city": "تبریز",
+   "items": [
+    {
+     "pid": 9,
+     "qty": 3,
+     "price": 450000
+    },
+    {
+     "pid": 12,
+     "qty": 1,
+     "price": 295000
+    }
+   ],
+   "subtotal": 1645000,
+   "discount": 164500,
+   "shippingCost": 0,
+   "total": 1480500,
+   "status": "delivered",
+   "payment": {
+    "method": "wallet",
+    "status": "unpaid",
+    "ref": "ZP88112373"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "TRK700261",
+    "status": "تحویل شد"
+   },
+   "note": "",
+   "createdAt": "2026-11-25",
+   "updatedAt": "2026-12-03"
+  },
+  {
+   "id": 5021,
+   "code": "HG-10441",
+   "customerId": 105,
+   "customer": "زهرا شریفی",
+   "phone": "09121067285",
+   "city": "کرج",
+   "items": [
+    {
+     "pid": 10,
+     "qty": 1,
+     "price": 375000
+    },
+    {
+     "pid": 1,
+     "qty": 1,
+     "price": 485000
+    }
+   ],
+   "subtotal": 860000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 860000,
+   "status": "shipped",
+   "payment": {
+    "method": "gateway",
+    "status": "paid",
+    "ref": "ZP88112380"
+   },
+   "shipping": {
+    "method": "پست پیشتاز",
+    "cost": 0,
+    "tracking": "TRK700274",
+    "status": "در مسیر"
+   },
+   "note": "",
+   "createdAt": "2026-11-24",
+   "updatedAt": "2026-12-02"
+  },
+  {
+   "id": 5022,
+   "code": "HG-10442",
+   "customerId": 106,
+   "customer": "پریسا نوری",
+   "phone": "09121080742",
+   "city": "رشت",
+   "items": [
+    {
+     "pid": 11,
+     "qty": 2,
+     "price": 560000
+    },
+    {
+     "pid": 2,
+     "qty": 1,
+     "price": 390000
+    }
+   ],
+   "subtotal": 1510000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1510000,
+   "status": "processing",
+   "payment": {
+    "method": "cod",
+    "status": "paid",
+    "ref": "ZP88112387"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-11-22",
+   "updatedAt": "2026-12-01"
+  },
+  {
+   "id": 5023,
+   "code": "HG-10443",
+   "customerId": 107,
+   "customer": "مینا تهرانی",
+   "phone": "09121094199",
+   "city": "اهواز",
+   "items": [
+    {
+     "pid": 12,
+     "qty": 3,
+     "price": 295000
+    },
+    {
+     "pid": 3,
+     "qty": 1,
+     "price": 285000
+    }
+   ],
+   "subtotal": 1170000,
+   "discount": 0,
+   "shippingCost": 0,
+   "total": 1170000,
+   "status": "pending",
+   "payment": {
+    "method": "wallet",
+    "status": "paid",
+    "ref": "ZP88112394"
+   },
+   "shipping": {
+    "method": "تیپاکس",
+    "cost": 0,
+    "tracking": "",
+    "status": "در انتظار ارسال"
+   },
+   "note": "",
+   "createdAt": "2026-11-21",
+   "updatedAt": "2026-11-30"
+  }
+ ],
+ "reviews": [
+  {
+   "id": 1,
+   "pid": 1,
+   "customer": "سارا محمدی",
+   "rating": 5,
+   "text": "خیلی زود جذب شد، پوستم شفاف‌تر شده. بسته‌بندی هم عالی بود.",
+   "status": "approved",
+   "reply": "ممنون از اعتمادتون 🌸",
+   "createdAt": "2026-12-23"
+  },
+  {
+   "id": 2,
+   "pid": 3,
+   "customer": "نگار رضایی",
+   "rating": 4,
+   "text": "رنگش خیلی قشنگه ولی ماندگاری‌اش می‌تونه بیشتر باشه.",
+   "status": "pending",
+   "reply": "",
+   "createdAt": "2026-12-25"
+  },
+  {
+   "id": 3,
+   "pid": 8,
+   "customer": "مریم احمدی",
+   "rating": 5,
+   "text": "رایحه‌اش دقیقاً همون چیزی بود که می‌خواستم.",
+   "status": "approved",
+   "reply": "",
+   "createdAt": "2026-12-18"
+  },
+  {
+   "id": 4,
+   "pid": 5,
+   "customer": "فاطمه موسوی",
+   "rating": 2,
+   "text": "برای موهای من زیاد مناسب نبود و کف زیادی داشت.",
+   "status": "pending",
+   "reply": "",
+   "createdAt": "2026-12-26"
+  },
+  {
+   "id": 5,
+   "pid": 10,
+   "customer": "الهام کریمی",
+   "rating": 5,
+   "text": "بدون سفیدی روی پوست، عالیه.",
+   "status": "rejected",
+   "reply": "دیدگاه تکراری تشخیص داده شد.",
+   "createdAt": "2026-12-15"
+  },
+  {
+   "id": 6,
+   "pid": 6,
+   "customer": "زهرا شریفی",
+   "rating": 4,
+   "text": "بوی خوبی داره و موهام نرم شد.",
+   "status": "pending",
+   "reply": "",
+   "createdAt": "2026-12-24"
+  }
+ ],
+ "coupons": [
+  {
+   "id": 1,
+   "code": "HAFT10",
+   "type": "percent",
+   "value": 10,
+   "minOrder": 300000,
+   "expiresAt": "2027-01-16",
+   "limit": 200,
+   "used": 64,
+   "active": true
+  },
+  {
+   "id": 2,
+   "code": "WELCOME",
+   "type": "fixed",
+   "value": 100000,
+   "minOrder": 500000,
+   "expiresAt": "2027-02-05",
+   "limit": 100,
+   "used": 37,
+   "active": true
+  },
+  {
+   "id": 3,
+   "code": "FREESHIP",
+   "type": "freeShipping",
+   "value": 0,
+   "minOrder": 250000,
+   "expiresAt": "2027-01-06",
+   "limit": 500,
+   "used": 210,
+   "active": true
+  },
+  {
+   "id": 4,
+   "code": "YALDA",
+   "type": "percent",
+   "value": 25,
+   "minOrder": 400000,
+   "expiresAt": "2026-12-22",
+   "limit": 150,
+   "used": 148,
+   "active": false
+  }
+ ],
+ "gateways": [
+  {
+   "id": "zarinpal",
+   "name": "زرین‌پال",
+   "active": true,
+   "merchant": "zarin-xxxx-7788",
+   "fee": 1
+  },
+  {
+   "id": "idpay",
+   "name": "آیدی‌پی",
+   "active": false,
+   "merchant": "",
+   "fee": 0.9
+  },
+  {
+   "id": "cod",
+   "name": "پرداخت در محل",
+   "active": true,
+   "merchant": "-",
+   "fee": 0
+  }
+ ],
+ "shipping": [
+  {
+   "id": 1,
+   "name": "پست پیشتاز",
+   "cost": 60000,
+   "minDays": 2,
+   "maxDays": 4,
+   "active": true,
+   "freeOver": 500000
+  },
+  {
+   "id": 2,
+   "name": "تیپاکس (پس‌کرایه)",
+   "cost": 0,
+   "minDays": 1,
+   "maxDays": 2,
+   "active": true,
+   "freeOver": 0
+  },
+  {
+   "id": 3,
+   "name": "پیک تهران",
+   "cost": 90000,
+   "minDays": 0,
+   "maxDays": 1,
+   "active": true,
+   "freeOver": 0
+  }
+ ],
+ "pages": [
+  {
+   "id": "about",
+   "slug": "about",
+   "title": "درباره ما",
+   "body": "هفت قلم با هدف ساده‌سازی خرید لوازم آرایشی و بهداشتی اصل راه‌اندازی شد.",
+   "metaTitle": "درباره هفت قلم",
+   "metaDesc": "داستان برند هفت قلم و تعهد ما به اصالت کالا.",
+   "status": "published",
+   "updatedAt": "2026-12-07"
+  },
+  {
+   "id": "contact",
+   "slug": "contact",
+   "title": "تماس با ما",
+   "body": "تلفن: ۰۲۱-۰۰۰۰۰۰۰۰ — ایمیل: info@haftqalamcosmetics.com",
+   "metaTitle": "تماس با هفت قلم",
+   "metaDesc": "راه‌های ارتباط با پشتیبانی هفت قلم.",
+   "status": "published",
+   "updatedAt": "2026-12-09"
+  },
+  {
+   "id": "terms",
+   "slug": "terms",
+   "title": "قوانین و مقررات",
+   "body": "شرایط استفاده از سایت و رویهٔ بازگشت کالا.",
+   "metaTitle": "قوانین و مقررات",
+   "metaDesc": "شرایط خرید، مرجوعی و گارانتی در هفت قلم.",
+   "status": "published",
+   "updatedAt": "2026-11-27"
+  },
+  {
+   "id": "licenses",
+   "slug": "licenses",
+   "title": "مجوزها",
+   "body": "مجوز کسب و کار الکترونیکی و نماد اعتماد.",
+   "metaTitle": "مجوزهای هفت قلم",
+   "metaDesc": "مجوزها و نمادهای اعتماد فروشگاه هفت قلم.",
+   "status": "draft",
+   "updatedAt": "2026-12-22"
+  }
+ ],
+ "users": [
+  {
+   "id": 1,
+   "name": "مدیر هفت قلم",
+   "username": "admin",
+   "pass": "1234",
+   "role": "admin",
+   "active": true,
+   "lastLogin": "2026-12-27"
+  },
+  {
+   "id": 2,
+   "name": "رضا انباردار",
+   "username": "anbar",
+   "pass": "1234",
+   "role": "warehouse",
+   "active": true,
+   "lastLogin": "2026-12-26"
+  },
+  {
+   "id": 3,
+   "name": "سمیرا اپراتور",
+   "username": "operator",
+   "pass": "1234",
+   "role": "operator",
+   "active": true,
+   "lastLogin": "2026-12-25"
+  }
+ ],
+ "abandoned": [
+  {
+   "id": 1,
+   "customer": "نگار رضایی",
+   "phone": "09121112233",
+   "items": 3,
+   "value": 940000,
+   "lastSeen": "2026-12-26",
+   "notified": false,
+   "stage": "سبد رها شده"
+  },
+  {
+   "id": 2,
+   "customer": "مهمان (بدون ورود)",
+   "phone": "-",
+   "items": 2,
+   "value": 610000,
+   "lastSeen": "2026-12-27",
+   "notified": false,
+   "stage": "مرحلهٔ پرداخت"
+  },
+  {
+   "id": 3,
+   "customer": "پریسا نوری",
+   "phone": "09127778899",
+   "items": 1,
+   "value": 375000,
+   "lastSeen": "2026-12-24",
+   "notified": true,
+   "stage": "سبد رها شده"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": 1,
+   "name": "یلدا با هفت قلم",
+   "type": "percent",
+   "value": 25,
+   "start": "2026-12-17",
+   "end": "2027-01-04",
+   "active": true,
+   "channel": "همه محصولات"
+  },
+  {
+   "id": 2,
+   "name": "هفتهٔ پوست",
+   "type": "percent",
+   "value": 15,
+   "start": "2026-12-25",
+   "end": "2027-01-08",
+   "active": true,
+   "channel": "دستهٔ مراقبت پوست"
+  },
+  {
+   "id": 3,
+   "name": "خرید دوم رایگان‌تر",
+   "type": "freeShipping",
+   "value": 0,
+   "start": "2026-11-27",
+   "end": "2026-12-17",
+   "active": false,
+   "channel": "همه"
+  }
+ ],
+ "referrals": [
+  {
+   "id": 1,
+   "name": "زهرا شریفی",
+   "code": "ZAHRA20",
+   "rate": 8,
+   "clicks": 420,
+   "sales": 12,
+   "commission": 1180000,
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "بلاگر زیبایی — نیلوفر",
+   "code": "NILOO15",
+   "rate": 12,
+   "clicks": 1830,
+   "sales": 47,
+   "commission": 5320000,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "سارا محمدی",
+   "code": "SARA10",
+   "rate": 5,
+   "clicks": 96,
+   "sales": 3,
+   "commission": 210000,
+   "active": false
+  }
+ ],
+ "notifications": [
+  {
+   "id": 1,
+   "title": "اطلاع‌رسانی کمپین یلدا",
+   "channel": "sms",
+   "audience": "همه مشتریان",
+   "text": "یلدا با هفت قلم: ۲۵٪ تخفیف تا پایان هفته 🌸 haftqalamcosmetics.com",
+   "status": "sent",
+   "date": "2026-12-18"
+  },
+  {
+   "id": 2,
+   "title": "موجود شدن سرم ویتامین C",
+   "channel": "push",
+   "audience": "علاقه‌مندان محصولات پوست",
+   "text": "سرم ویتامین C دوباره موجود شد.",
+   "status": "scheduled",
+   "date": "2026-12-29"
+  },
+  {
+   "id": 3,
+   "title": "یادآوری سبد رها شده",
+   "channel": "sms",
+   "audience": "سبدهای رها شده",
+   "text": "سبد خرید شما منتظر شماست؛ ارسال رایگان تا ۲۴ ساعت.",
+   "status": "draft",
+   "date": "2026-12-27"
+  }
+ ],
+ "stockMoves": [
+  {
+   "id": 1,
+   "pid": 1,
+   "type": "in",
+   "qty": 20,
+   "reason": "ورود از تأمین‌کننده",
+   "date": "2026-12-15",
+   "by": "انباردار"
+  },
+  {
+   "id": 2,
+   "pid": 1,
+   "type": "out",
+   "qty": 8,
+   "reason": "فروش",
+   "date": "2026-12-21",
+   "by": "سیستم"
+  },
+  {
+   "id": 3,
+   "pid": 4,
+   "type": "out",
+   "qty": 15,
+   "reason": "فروش",
+   "date": "2026-12-24",
+   "by": "سیستم"
+  }
+ ],
+ "blog": [
+  {
+   "id": 1,
+   "title": "روتین پوستی سه‌مرحله‌ای برای مبتدی‌ها",
+   "slug": "routine-3-step",
+   "excerpt": "از پاک‌کننده تا ضدآفتاب؛ ساده‌ترین مسیر برای شروع.",
+   "body": "برای شروع، سه محصول کافی است: پاک‌کننده، مرطوب‌کننده و ضدآفتاب...",
+   "author": "تیم محتوا",
+   "status": "published",
+   "date": "2026-12-21",
+   "metaTitle": "روتین پوستی سه‌مرحله‌ای | هفت قلم",
+   "metaDesc": "راهنمای شروع روتین پوستی با سه محصول اصلی.",
+   "coverAlt": "زن جوان در حال استفاده از سرم پوستی"
+  },
+  {
+   "id": 2,
+   "title": "چطور رژ لب ماندگار انتخاب کنیم؟",
+   "slug": "long-lasting-lipstick",
+   "excerpt": "تفاوت فرمول مات، ساتن و لیکوئید.",
+   "body": "فرمول مات ماندگاری بیشتری دارد اما نیاز به لایهٔ مرطوب‌کننده دارد...",
+   "author": "تیم محتوا",
+   "status": "draft",
+   "date": "2026-12-25",
+   "metaTitle": "انتخاب رژ لب ماندگار | هفت قلم",
+   "metaDesc": "مقایسهٔ فرمول‌های رژ لب برای ماندگاری بیشتر.",
+   "coverAlt": "رژ لب قرمز روی پس‌زمینهٔ روشن"
+  }
+ ],
+ "seo": {
+  "redirects": [
+   {
+    "id": 1,
+    "from": "/product-1",
+    "to": "/product.html?id=1",
+    "code": 301,
+    "active": true,
+    "hits": 84
+   },
+   {
+    "id": 2,
+    "from": "/old-shop",
+    "to": "/shop.html",
+    "code": 301,
+    "active": true,
+    "hits": 31
+   }
+  ],
+  "notFound": [
+   {
+    "id": 1,
+    "path": "/shop/cream-old",
+    "hits": 22,
+    "date": "2026-12-26",
+    "handled": false
+   },
+   {
+    "id": 2,
+    "path": "/product.php?id=9",
+    "hits": 14,
+    "date": "2026-12-25",
+    "handled": false
+   },
+   {
+    "id": 3,
+    "path": "/wp-login.php",
+    "hits": 9,
+    "date": "2026-12-23",
+    "handled": true
+   }
+  ],
+  "internalLinks": [
+   {
+    "id": 1,
+    "from": "product:serm-vitc",
+    "to": "product:krem-abresan",
+    "anchor": "کرم آبرسان مکمل",
+    "active": true
+   },
+   {
+    "id": 2,
+    "from": "category:skin",
+    "to": "blog:routine-3-step",
+    "anchor": "روتین پوستی سه‌مرحله‌ای",
+    "active": true
+   },
+   {
+    "id": 3,
+    "from": "blog:routine-3-step",
+    "to": "product:sunscreen-spf50",
+    "anchor": "ضدآفتاب SPF50",
+    "active": false
+   }
+  ],
+  "headings": {
+   "home": {
+    "h1": "زیبایی، از هفت قلم شروع می‌شود",
+    "h2": [
+     "دسته‌بندی‌ها",
+     "پیشنهاد ویژه",
+     "پرفروش‌ها"
+    ],
+    "h3": []
+   },
+   "shop": {
+    "h1": "فروشگاه هفت قلم",
+    "h2": [
+     "فیلترها",
+     "محصولات"
+    ],
+    "h3": []
+   },
+   "product": {
+    "h1": "نام محصول",
+    "h2": [
+     "توضیحات",
+     "دیدگاه‌ها",
+     "محصولات مرتبط"
+    ],
+    "h3": [
+     "مشخصات"
+    ]
+   }
+  },
+  "analytics": {
+   "ga4": "G-XXXXXXXXXX",
+   "gsc": "sc-domain:haftqalamcosmetics.com",
+   "verification": "google-site-verification=XXXX",
+   "gtm": ""
+  },
+  "robots": "User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /cart.html\n\nSitemap: https://haftqalamcosmetics.com/sitemap.xml",
+  "schema": {
+   "product": true,
+   "review": true,
+   "faq": true,
+   "localBusiness": false,
+   "faqItems": [
+    {
+     "q": "ارسال چقدر طول می‌کشد؟",
+     "a": "۲ تا ۴ روز کاری با پست پیشتاز."
+    },
+    {
+     "q": "کالاها اصل هستند؟",
+     "a": "بله، همهٔ کالاها با ضمانت اصالت عرضه می‌شوند."
+    }
+   ]
+  }
+ },
+ "loyalty": {
+  "enabled": true,
+  "pointsPer": 10000,
+  "walletEnabled": true,
+  "tiers": [
+   {
+    "name": "برنزی",
+    "min": 0,
+    "perks": "۱٪ امتیاز بازگشتی"
+   },
+   {
+    "name": "نقره‌ای",
+    "min": 300,
+    "perks": "۳٪ امتیاز + ارسال رایگان"
+   },
+   {
+    "name": "طلایی",
+    "min": 600,
+    "perks": "۵٪ امتیاز + پشتیبانی اختصاصی"
+   }
+  ]
+ },
+ "log": [
+  {
+   "action": "ورود admin",
+   "at": "2026-12-27T15:38:22.288Z"
+  }
+ ]
+}

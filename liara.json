@@ -1,0 +1,23 @@
+// ============================================================================
+//  Liara.ir — استقرار یک‌مرحله‌ای (پیشنهاد اول برای ایران، پرداخت ریالی)
+//  نصب CLI:  npm i -g @liara/cli   →   liara login   →   liara deploy
+//  این فایل باید در ریشهٔ پروژه (کنار package.json) باشد.
+// ============================================================================
+{
+  "app": "haft-ghalam",
+  "platform": "node",
+  "port": 8080,
+  "healthCheck": "/api/health",
+  "args": ["server/index.js"],
+  "disks": [
+    { "name": "hg-data",    "mountTo": "server/data",    "size": 1 },
+    { "name": "hg-uploads", "mountTo": "server/uploads", "size": 1 }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "SITE_URL": "https://haftqalamcosmetics.com",
+    "TOKEN_TTL_HOURS": "12",
+    "MAX_BODY_MB": "10",
+    "MAX_UPLOAD_MB": "4"
+  }
+}

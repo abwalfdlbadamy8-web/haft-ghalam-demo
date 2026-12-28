@@ -1,0 +1,11 @@
+.env
+.env.local
+server/data/db.json
+server/data/backups/
+server/data/.secret
+server/data/app.log*
+server/uploads/*
+!server/uploads/.gitkeep
+node_modules/
+preview/
+*.log
