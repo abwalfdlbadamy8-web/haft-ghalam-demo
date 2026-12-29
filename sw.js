@@ -1,5 +1,5 @@
 /* هفت قلم — Service Worker (کش دارایی‌های ثابت برای بارگذاری سریع و آفلاین جزئی) */
-const VERSION = "hg-v2.4.0";
+const VERSION = "hg-v2.5.0";
 const SHELL = [
   "/", "/index.html", "/shop.html", "/product.html", "/cart.html", "/login.html", "/404.html",
   "/assets/css/style.css", "/assets/js/config.js", "/assets/js/data.js", "/assets/js/cart.js",

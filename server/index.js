@@ -168,7 +168,7 @@ async function handleApi(req, res, url) {
 
   /* --- سلامت --- */
   if (p === "/health") {
-    return json(res, 200, { ok: true, service: "haft-ghalam", version: "2.4.0", time: new Date().toISOString(), products: store.get().products.length });
+    return json(res, 200, { ok: true, service: "haft-ghalam", version: "2.5.0", time: new Date().toISOString(), products: store.get().products.length });
   }
 
   /* --- دادهٔ عمومی برای فروشگاه (اسکریپت sync) --- */
@@ -224,6 +224,58 @@ async function handleApi(req, res, url) {
     const u = auth.currentUser(req);
     if (!u) return fail(res, 401, "unauthorized");
     return json(res, 200, { ok: true, user: { id: u.id, name: u.name, username: u.username, role: u.role }, perms: auth.ROLE_PERMS[u.role] || [] });
+  }
+
+  /* --- تغییر اطلاعات حساب خودِ کاربر (نام، نام کاربری، رمز) --- */
+  if ((p === "/auth/account" || p === "/auth/change-password") && (method === "PUT" || method === "POST")) {
+    if (!auth.rateLimit(`acct:${ip}`, 12, 10 * 60 * 1000)) return fail(res, 429, "تلاش بیش از حد. چند دقیقه بعد دوباره امتحان کنید.");
+    const me = auth.currentUser(req);
+    if (!me) return fail(res, 401, "unauthorized");
+    const body = await readJSON(req);
+    const db = store.get();
+    const user = (db.users || []).find(x => x.id === me.id);
+    if (!user) return fail(res, 404, "کاربر یافت نشد.");
+
+    const currentPassword = String(body.currentPassword || "");
+    if (!store.verifyPassword(currentPassword, user.passHash)) {
+      log(`ACCOUNT FAIL ip=${ip} user=${user.username}`);
+      return fail(res, 403, "رمز فعلی اشتباه است.");
+    }
+
+    const wantName = body.name != null ? String(body.name).trim() : "";
+    const wantUser = body.newUsername != null ? String(body.newUsername).trim() : (body.username != null ? String(body.username).trim() : "");
+    const wantPass = body.newPassword != null ? String(body.newPassword) : (body.password != null ? String(body.password) : "");
+
+    if (!wantName && !wantUser && !wantPass) return fail(res, 400, "چیزی برای تغییر ارسال نشده است.");
+    let changedName = false, changedUser = false, changedPass = false;
+
+    if (wantName && wantName !== user.name) {
+      if (wantName.length < 2 || wantName.length > 60) return fail(res, 400, "نام نمایشی باید ۲ تا ۶۰ نویسه باشد.");
+      user.name = wantName; changedName = true;
+    }
+    if (wantUser && wantUser !== user.username) {
+      if (!/^[A-Za-z0-9_.-]{3,32}$/.test(wantUser)) return fail(res, 400, "نام کاربری باید ۳ تا ۳۲ نویسهٔ انگلیسی، عدد، نقطه، خط تیره باشد.");
+      const taken = (db.users || []).some(x => x.id !== user.id && String(x.username).toLowerCase() === wantUser.toLowerCase());
+      if (taken) return fail(res, 409, "این نام کاربری قبلاً استفاده شده است.");
+      user.username = wantUser; changedUser = true;
+    }
+    if (wantPass) {
+      if (wantPass.length < 4) return fail(res, 400, "رمز جدید باید حداقل ۴ نویسه باشد (توصیه: ۸ نویسه و ترکیبی).");
+      if (wantPass === currentPassword) return fail(res, 400, "رمز جدید با رمز فعلی یکسان است.");
+      if (wantPass.toLowerCase() === String(user.username).toLowerCase()) return fail(res, 400, "رمز نباید با نام کاربری یکسان باشد.");
+      user.passHash = store.hashPassword(wantPass);
+      user.passChangedAt = new Date().toISOString(); changedPass = true;
+    }
+    user.updatedAt = new Date().toISOString();
+    store.save();
+
+    const token = auth.sign({ sub: user.username, uid: user.id, role: user.role });
+    log(`ACCOUNT OK ip=${ip} user=${user.username} passChanged=${changedPass} userChanged=${changedUser} nameChanged=${changedName}`);
+    return json(res, 200, {
+      ok: true, token,
+      user: { id: user.id, name: user.name, username: user.username, role: user.role },
+      changed: { name: changedName, username: changedUser, password: changedPass }
+    }, { "Set-Cookie": `hg_token=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${auth.TTL}` });
   }
 
   /* --- از این‌جا به بعد نیاز به ورود --- */

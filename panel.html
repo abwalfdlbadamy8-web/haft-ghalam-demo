@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت | هفت قلم</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/icon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/brand/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
+  <meta name="theme-color" content="#211a1c">
+  <link rel="canonical" href="https://haftqalamcosmetics.com/panel.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm" data-page="panel">
+
+  <!-- ======================= پنل ======================= -->
+  <div class="adm-shell" id="adm-shell">
+    <aside class="adm-side" id="adm-side"></aside>
+
+    <div class="adm-main">
+      <header class="adm-top">
+        <button class="adm-burger" id="adm-burger" aria-label="منو">☰</button>
+        <div>
+          <h1 id="adm-title">داشبورد</h1>
+          <div class="crumb" id="adm-crumb">نمای کلی</div>
+        </div>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" id="adm-search-btn" title="جستجوی بخش‌ها">🔍</button>
+        <span id="adm-mode"></span>
+        <button class="adm-user" id="adm-user" title="حساب من"></button>
+        <button class="btn sm" id="adm-logout">خروج</button>
+      </header>
+
+      <div class="adm-body" id="adm-view"></div>
+      <div class="adm-footer" id="adm-footer">هفت قلم — پنل مدیریت</div>
+    </div>
+  </div>
+
+  <!-- صفحهٔ قفل (وقتی نشست معتبر نیست) -->
+  <div class="adm-guard" id="adm-guard" hidden>
+    <div class="adm-guard-box">
+      <img src="assets/img/brand/mark-rose-solid.png" alt="">
+      <h2>برای ورود به پنل، ابتدا وارد شوید</h2>
+      <p class="tiny muted">نشست شما منقضی شده یا هنوز وارد نشده‌اید.</p>
+      <a class="btn primary" href="admin.html">رفتن به صفحهٔ ورود</a>
+    </div>
+  </div>
+
+  <div class="modal-bd" id="adm-modal"></div>
+  <div id="adm-toast"></div>
+
+  <script src="assets/js/api-boot.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin/db.js"></script>
+  <script src="assets/js/admin/ui.js"></script>
+  <script src="assets/js/admin/modules-shop.js"></script>
+  <script src="assets/js/admin/modules-growth.js"></script>
+  <script src="assets/js/admin/modules-seo.js"></script>
+  <script src="assets/js/admin/modules-settings.js"></script>
+  <script src="assets/js/admin/app.js"></script>
+</body>
+</html>

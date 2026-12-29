@@ -20,14 +20,16 @@ const call = async (path, { method = "GET", body, token } = {}) => {
 
 (async () => {
   console.log("\n— تست API هفت قلم —", BASE, "\n");
+  const ADMIN_USER = process.env.ADMIN_USER || "admin";
+  const ADMIN_PASS = process.env.ADMIN_PASS || "1234";
 
   const health = await call("/api/health");
   ok("health 200", health.status === 200 && health.json.ok === true, JSON.stringify(health.json));
 
-  const bad = await call("/api/auth/login", { method: "POST", body: { username: "admin", password: "wrong" } });
+  const bad = await call("/api/auth/login", { method: "POST", body: { username: ADMIN_USER, password: "wrong" } });
   ok("ورود با رمز اشتباه → 401", bad.status === 401);
 
-  const login = await call("/api/auth/login", { method: "POST", body: { username: "admin", password: process.env.ADMIN_PASS || "1234" } });
+  const login = await call("/api/auth/login", { method: "POST", body: { username: ADMIN_USER, password: ADMIN_PASS } });
   ok("ورود مدیر → توکن", login.status === 200 && typeof login.json.token === "string");
   const token = login.json.token;
 
@@ -86,6 +88,33 @@ const call = async (path, { method = "GET", body, token } = {}) => {
     const file = await fetch(BASE + up.json.url);
     ok("فایل آپلودشده قابل دسترسی است", file.status === 200 && file.headers.get("content-type") === "image/png");
   }
+
+  // ---- تغییر حساب کاربری (نام / نام کاربری / رمز) ----
+  const acctBad = await call("/api/auth/account", { method: "PUT", token, body: { currentPassword: "wrong-pass", newPassword: "NewPass#123" } });
+  ok("تغییر حساب با رمز فعلی اشتباه → 403", acctBad.status === 403);
+
+  const acctShort = await call("/api/auth/account", { method: "PUT", token, body: { currentPassword: ADMIN_PASS, newPassword: "12" } });
+  ok("رمز جدید خیلی کوتاه → 400", acctShort.status === 400);
+
+  const acctName = await call("/api/auth/account", { method: "PUT", token, body: { currentPassword: ADMIN_PASS, name: "مدیر تست" } });
+  ok("تغییر نام نمایشی → 200", acctName.status === 200 && acctName.json.user.name === "مدیر تست");
+
+  const TEMP_PASS = "Temp#" + Date.now().toString().slice(-6);
+  const acctPass = await call("/api/auth/account", { method: "PUT", token, body: { currentPassword: ADMIN_PASS, newPassword: TEMP_PASS } });
+  ok("تغییر رمز → 200 و توکن جدید", acctPass.status === 200 && !!acctPass.json.token && acctPass.json.changed.password === true);
+
+  const oldLogin = await call("/api/auth/login", { method: "POST", body: { username: ADMIN_USER, password: ADMIN_PASS } });
+  ok("ورود با رمز قدیمی پس از تغییر → 401", oldLogin.status === 401);
+
+  const newLogin = await call("/api/auth/login", { method: "POST", body: { username: ADMIN_USER, password: TEMP_PASS } });
+  ok("ورود با رمز جدید → 200", newLogin.status === 200 && !!newLogin.json.token);
+
+  const token2 = newLogin.json.token;
+  const revert = await call("/api/auth/account", { method: "PUT", token: token2, body: { currentPassword: TEMP_PASS, newPassword: ADMIN_PASS, name: "مدیر فروشگاه" } });
+  ok("بازگرداندن رمز و نام → 200", revert.status === 200);
+
+  const backLogin = await call("/api/auth/login", { method: "POST", body: { username: ADMIN_USER, password: ADMIN_PASS } });
+  ok("ورود با رمز اصلی دوباره کار می‌کند", backLogin.status === 200);
 
   // ---- 404 و sitemap ----
   const nf = await call("/api/404", { method: "POST", body: { path: "/test-404-" + Date.now() } });

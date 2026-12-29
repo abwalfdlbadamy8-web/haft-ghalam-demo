@@ -3,24 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>پنل مدیریت | هفت قلم</title>
+  <title>ورود به پنل مدیریت | هفت قلم</title>
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/icon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/brand/icon-64.png">
   <link rel="apple-touch-icon" href="assets/img/brand/icon-180.png">
   <meta name="theme-color" content="#211a1c">
   <link rel="canonical" href="https://haftqalamcosmetics.com/admin.html">
-  <meta property="og:locale" content="fa_IR">
-  <meta property="og:site_name" content="هفت قلم">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://haftqalamcosmetics.com/admin.html">
-  <meta property="og:title" content="پنل مدیریت | هفت قلم">
-  <meta property="og:description" content="هفت قلم — فروشگاه لوازم آرایشی و بهداشتی؛ زیبایی از هفت قلم شروع می‌شود.">
-  <meta property="og:image" content="https://haftqalamcosmetics.com/assets/img/brand/og-cover.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="پنل مدیریت | هفت قلم">
-  <meta name="twitter:description" content="هفت قلم — فروشگاه لوازم آرایشی و بهداشتی؛ زیبایی از هفت قلم شروع می‌شود.">
-  <meta name="robots" content="noindex, follow">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/admin.css">
@@ -28,55 +17,42 @@
 <body class="adm">
 
   <!-- ======================= ورود ======================= -->
-  <div class="adm-login-wrap" id="adm-login-wrap" hidden>
+  <div class="adm-login-wrap" id="adm-login-wrap">
     <div class="adm-login">
       <img class="logo" src="assets/img/brand/mark-rose-solid.png" alt="هفت قلم">
       <h1>ورود به پنل مدیریت</h1>
-      <p class="hint">اگر سایت روی سرور اجرا شده باشد، ورود با احراز هویت واقعی (JWT) انجام می‌شود؛ در غیر این صورت نسخهٔ نمایشی.</p>
-      <form id="adm-login-form">
-        <label class="field"><span>نام کاربری</span><input name="u" required autocomplete="username" placeholder="admin"></label>
-        <label class="field"><span>رمز عبور</span><input name="p" type="password" required autocomplete="current-password" placeholder="1234"></label>
+      <p class="hint">نام کاربری و رمز خود را وارد کنید. پس از تأیید، به صفحهٔ پنل مدیریت منتقل می‌شوید.</p>
+
+      <form id="adm-login-form" autocomplete="on">
+        <label class="field"><span>نام کاربری</span>
+          <input name="u" required autocomplete="username" placeholder="admin" autofocus>
+        </label>
+        <label class="field"><span>رمز عبور</span>
+          <input name="p" type="password" required autocomplete="current-password" placeholder="••••">
+        </label>
+        <label class="switch full" style="margin-top:6px">
+          <input type="checkbox" name="remember" checked> مرا به خاطر بسپار (۱۲ ساعت)
+        </label>
         <p class="err" id="login-err" hidden>نام کاربری یا رمز عبور اشتباه است.</p>
-        <button class="btn primary" style="justify-content:center">ورود به پنل</button>
+        <button type="submit" class="btn primary lg" style="justify-content:center;width:100%">ورود و باز کردن پنل</button>
       </form>
+
+      <div id="adm-mode" style="margin-top:14px;text-align:center"></div>
       <div class="seed-users" id="seed-users"></div>
-      <p class="tiny muted" style="margin-top:14px"><a href="index.html">→ بازگشت به سایت</a></p>
-    </div>
-  </div>
-
-  <!-- ======================= پنل ======================= -->
-  <div class="adm-shell" id="adm-shell" hidden>
-    <aside class="adm-side" id="adm-side"></aside>
-
-    <div class="adm-main">
-      <header class="adm-top">
-        <button class="adm-burger" id="adm-burger" aria-label="منو">☰</button>
-        <div>
-          <h1 id="adm-title">داشبورد</h1>
-          <div class="crumb" id="adm-crumb">عملیات فروش</div>
-        </div>
-        <span class="spacer"></span>
-        <span id="adm-mode"></span>
-        <div class="adm-user" id="adm-user"></div>
-        <button class="btn sm" id="adm-logout">خروج</button>
-      </header>
-
-      <div class="adm-body" id="adm-view"></div>
-      <div class="adm-footer">هفت قلم — پنل مدیریت نسخهٔ نمایشی · داده‌ها در localStorage مرورگر ذخیره می‌شوند</div>
+      <p class="tiny muted" style="margin-top:14px;text-align:center">
+        <a href="index.html">→ بازگشت به سایت</a>
+      </p>
     </div>
   </div>
 
   <div class="modal-bd" id="adm-modal"></div>
   <div id="adm-toast"></div>
-  <script src="assets/js/api-boot.js"></script>
 
+  <script src="assets/js/api-boot.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/admin/db.js"></script>
   <script src="assets/js/admin/ui.js"></script>
-  <script src="assets/js/admin/modules-shop.js"></script>
-  <script src="assets/js/admin/modules-growth.js"></script>
-  <script src="assets/js/admin/modules-seo.js"></script>
   <script src="assets/js/admin/app.js"></script>
 </body>
 </html>

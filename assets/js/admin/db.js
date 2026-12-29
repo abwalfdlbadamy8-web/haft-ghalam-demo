@@ -235,7 +235,20 @@ window.DB = (() => {
      اگر سایت روی سرور Node (پوشهٔ server/) اجرا شود، داده‌ها روی سرور ذخیره
      می‌شوند و بین همهٔ دستگاه‌ها مشترک است. در غیر این صورت حالت نمایشی
      (localStorage) فعال می‌ماند. */
-  const remote = { online: false, token: localStorage.getItem("hg_token") || "", timer: null, lastSaved: null };
+  /* توکن: با «مرا به خاطر بسپار» در localStorage، وگرنه فقط در sessionStorage */
+  const readToken = () => sessionStorage.getItem("hg_token") || localStorage.getItem("hg_token") || "";
+  function setToken(t, remember = true) {
+    remote.token = t || "";
+    try {
+      if (remember) { localStorage.setItem("hg_token", t); sessionStorage.removeItem("hg_token"); }
+      else { sessionStorage.setItem("hg_token", t); localStorage.removeItem("hg_token"); }
+    } catch (e) {}
+  }
+  function clearToken() {
+    remote.token = "";
+    try { localStorage.removeItem("hg_token"); sessionStorage.removeItem("hg_token"); } catch (e) {}
+  }
+  const remote = { online: false, token: readToken(), timer: null, lastSaved: null };
   async function apiFetch(path, opts = {}) {
     const headers = { ...(opts.body ? { "Content-Type": "application/json" } : {}), ...(remote.token ? { Authorization: "Bearer " + remote.token } : {}), ...(opts.headers || {}) };
     return fetch(path, { ...opts, headers, credentials: "same-origin" });
@@ -258,7 +271,7 @@ window.DB = (() => {
             data = j.doc;
             localStorage.setItem(KEY, JSON.stringify(data));
           }
-        } else if (r.status === 401) { remote.token = ""; localStorage.removeItem("hg_token"); }
+        } else if (r.status === 401) { clearToken(); }
       } catch (e) {}
     }
     return true;
@@ -366,7 +379,7 @@ window.DB = (() => {
 
   return {
     get data() { return data; }, save: persist, reset, exportJSON, importJSON,
-    hydrate, remote, apiFetch,
+    hydrate, remote, apiFetch, setToken, clearToken,
     ROLES, session, add, update, remove, find, coll, nextId, log,
     fac, money, productById, catName, lowStock, outOfStock, stats, salesSeries, monthlySeries,
     orderStatusLabel, orderStatusChip, slugify, iso, daysAgo, seed

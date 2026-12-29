@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /panel.html
 Disallow: /server/
 Disallow: /api/
 Disallow: /cart.html

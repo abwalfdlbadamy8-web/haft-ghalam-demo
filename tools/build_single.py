@@ -19,10 +19,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent          # ریشهٔ پر
 OUT = ROOT / 'preview' / 'haft-ghalam-preview.html'
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
-PAGES = ['index', 'shop', 'product', 'cart', 'login', 'admin', 'blog']
+PAGES = ['index', 'shop', 'product', 'cart', 'login', 'admin', 'panel', 'blog']
 JSFILES = ['config', 'data', 'cart', 'layout', 'main',
            'admin/db', 'admin/ui', 'admin/modules-shop', 'admin/modules-growth',
-           'admin/modules-seo', 'admin/app']
+           'admin/modules-seo', 'admin/modules-settings', 'admin/app']
 
 # ---------- collect & inline assets ----------
 refs = set()

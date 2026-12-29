@@ -172,3 +172,72 @@ table.tbl td.num{font-variant-numeric:tabular-nums}
 }
 @media(max-width:620px){.form-grid,.g2{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.adm-top h1{font-size:14px}}
 .adm-burger{display:none;background:none;border:1px solid var(--adm-line);border-radius:10px;padding:6px 9px;font-size:15px;cursor:pointer}
+
+/* ==========================================================================
+   ۲٫۴ — صفحهٔ ورود جدا، پنل جدا، منوی دسته‌بندی‌شده و بخش تنظیمات
+   ========================================================================== */
+
+/* ---------- منوی دسته‌بندی‌شده ---------- */
+.adm-group{margin:10px 0 2px;padding:0}
+.adm-group-t{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#c99aa2;
+  font:inherit;font-size:11px;font-weight:800;letter-spacing:.4px;padding:8px 10px;border-radius:9px;cursor:pointer}
+.adm-group-t:hover{background:rgba(255,255,255,.06);color:#f0cdd3}
+.adm-group-t.static{cursor:default}
+.adm-group-t .g-ico{font-size:13px;opacity:.9}
+.adm-group-t .g-t{flex:1;text-align:right}
+.adm-group-t .g-n{font-size:10px;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:20px;color:#e8c7cd}
+.adm-group-t .g-arrow{font-size:10px;transition:.2s;opacity:.7}
+.adm-group.collapsed .adm-nav{display:none}
+.adm-group.collapsed .g-arrow{transform:rotate(-90deg)}
+
+.adm-navsearch{padding:0 6px 8px}
+.adm-navsearch input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:#f7e9ea;border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px}
+.adm-navsearch input::placeholder{color:#b98f97}
+.adm-navsearch input:focus{outline:2px solid rgba(168,84,92,.55);background:rgba(255,255,255,.1)}
+
+.adm-nav button .lbl{flex:1;text-align:right}
+.adm-nav button.denied{opacity:.42}
+.adm-sidefoot{margin-top:14px;padding:8px 10px;font-size:10.5px;color:#a9858c;border-top:1px solid rgba(255,255,255,.1)}
+
+/* ---------- کاربر در هدر ---------- */
+.adm-user{border:0;cursor:pointer;font:inherit;color:inherit;background:var(--adm-bg)}
+.adm-user .u-meta{display:flex;flex-direction:column;line-height:1.25;text-align:right}
+.adm-user .u-meta b{font-size:12px}
+.adm-user .u-meta i{font-style:normal;font-size:10.5px;color:var(--adm-muted)}
+.adm-user:hover{background:#f6e7ea}
+
+/* ---------- صفحهٔ قفل ---------- */
+.adm-guard{position:fixed;inset:0;display:grid;place-items:center;background:var(--adm-bg);z-index:80}
+.adm-guard[hidden]{display:none!important}
+.adm-guard-box{background:#fff;border:1px solid var(--adm-line);border-radius:18px;padding:26px 24px;text-align:center;max-width:360px;box-shadow:0 18px 50px rgba(120,60,70,.12)}
+.adm-guard-box img{width:52px;height:52px;object-fit:contain;margin-bottom:8px}
+.adm-guard-box h2{font-size:15px;margin:6px 0}
+.adm-guard-box .btn{margin-top:12px}
+
+/* ---------- تب‌های تنظیمات ---------- */
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.adm-tab{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--adm-line);
+  border-radius:12px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:700;color:var(--adm-ink);cursor:pointer;transition:.15s}
+.adm-tab:hover{border-color:#e3bcc2;background:#fdf5f6}
+.adm-tab.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(168,84,92,.25)}
+.sett-body{display:grid;gap:14px}
+.sett-rows{display:grid;gap:0;border:1px solid var(--adm-line);border-radius:12px;overflow:hidden}
+.sett-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;font-size:12.5px;background:#fff}
+.sett-row:nth-child(even){background:#fdf8f7}
+.sett-row span{color:var(--adm-muted)}
+.sett-row b{font-weight:700}
+.form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:6px}
+.form-actions.full{grid-column:1/-1}
+.form-grid .err{grid-column:1/-1;color:var(--bad);font-size:12px;font-weight:700;margin:0}
+.form-grid input,.form-grid select,.form-grid textarea{color:var(--adm-ink)}
+.btn.lg{padding:11px 16px;font-size:13.5px;border-radius:12px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.card-head h3{margin:0;font-size:13.5px}
+.card h4{font-size:12.5px;color:var(--adm-muted);font-weight:700}
+
+@media(max-width:620px){
+  .adm-user .u-meta{display:none}
+  .adm-tab{font-size:11.5px;padding:7px 10px}
+  .sett-row{flex-direction:column;align-items:flex-start;gap:2px}
+}

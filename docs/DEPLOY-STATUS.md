@@ -1,34 +1,29 @@
-# وضعیت دیپلوی — به‌روزرسانی ۱۴۰۵/۱۰/۰۷
+# وضعیت دیپلوی — هفت قلم ۲٫۴
 
 | بخش | وضعیت | آدرس |
 |---|---|---|
-| ریپوی کد اصلی (خصوصی) | ✅ آپلود شد | https://github.com/abwalfdlbadamy8-web/haft-ghalam |
-| پیش‌نمایش آنلاین (Pages، عمومی، نمایشی) | ✅ فعال | https://abwalfdlbadamy8-web.github.io/haft-ghalam-demo/ |
-| مخزن گیت محلی | ✅ کامیت‌شده | — |
-| تست‌ها | ✅ ۲۲/۲۲ (API) + صفحات ۲۰۰ + ۴۰۴ واقعی | — |
-| GitHub Actions (CI) | ⏳ منتظر scope `workflow` | محتوا: `.ci-templates/ci.yml` |
-| Render (بک‌اند واقعی) | ⏳ منتظر Render API Key | `render.yaml` آماده است |
-| دامنه | ⏳ منتظر خرید + DNS | `haftqalamcosmetics.com` |
+| 🌐 پیش‌نمایش زنده (عمومی، نمایشی) | ✅ فعال | https://abwalfdlbadamy8-web.github.io/haft-ghalam-demo/ |
+| 🛠️ پنل در پیش‌نمایش | ✅ ۳۱ بخش | …/admin.html — `admin` / `1234` |
+| 📦 ریپوی خصوصی (کد کامل) | ✅ آپلود شد | https://github.com/abwalfdlbadamy8-web/haft-ghalam |
+| 📦 ریپوی عمومی (با دکمهٔ Deploy) | ✅ کامل + `render.yaml` | https://github.com/abwalfdlbadamy8-web/haft-ghalam-demo |
+| 🚀 Render (بک‌اند واقعی با دیسک) | ⏳ یک کلیک باقی است | https://dashboard.render.com/blueprint/new?repo=https://github.com/abwalfdlbadamy8-web/haft-ghalam-demo |
+| ⚙️ GitHub Actions (CI) | ⏳ نیاز به scope `workflow` | محتوا: `.ci-templates/ci.yml` |
+| 🌍 دامنهٔ haftqalamcosmetics.com | ⏳ منتظر خرید + DNS | — |
+| 🧪 تست‌ها | ✅ ۲۲/۲۲ API · صفحات ۲۰۰ · ۴۰۴ واقعی · ۰ خطای JS | — |
 
-## پیش‌نمایش Pages چیست و چه نیست
+## نسخهٔ ۲٫۴ — چه چیزی اصلاح شد
+اگر پوشهٔ داده قابل نوشتن نباشد (مثلاً پلن رایگان Render بدون دیسک)، سرور قبلاً با
+`EACCES: mkdir /data/uploads` **کرش می‌کرد**. حالا:
+- به پوشهٔ موقت سیستم برمی‌گردد و هشدار می‌دهد
+- سرور بالا می‌آید، محصولات از seed داخلی می‌آیند و ورود مدیر کار می‌کند
+- برای دادهٔ پایدار: دیسک روی `/data` (پلن Starter) یا میزبان با دیسک (لیارا)
 
-- ✅ کل سایت + پنل ۳۱ بخش (ورود `admin` / `1234`) + وبلاگ + ۴۰۴
-- ❌ داده روی سرور ذخیره نمی‌شود (localStorage) — سفارش واقعی ثبت نمی‌شود
-- برای فروشگاه واقعی: Render (یا لیارا) با دیسک پایدار
+## دکمهٔ Deploy to Render چه می‌کند
+1. سرویس Node (start: `node server/index.js`، health: `/api/health`)
+2. دیسک ۱GB روی `/data`
+3. متغیرها: `SITE_URL`, `NODE_ENV`, `DATA_DIR`, `UPLOAD_DIR`, `JWT_SECRET` (تصادفی)
+4. بعد از آن: Custom Domains → `.com`, `www`, `.ir` + رکوردهای DNS
 
-## فعال‌سازی CI (یک کلیک)
-
-https://github.com/abwalfdlbadamy8-web/haft-ghalam/new/main?filename=.github/workflows/ci.yml
-→ محتوای `.ci-templates/ci.yml` را پیست کنید.
-(یا توکنی با تیک `workflow` بدهید تا خودکار آپلود شود.)
-
-## Render
-
-```bash
-RENDER_API_KEY=rnd_xxx GH_REPO=https://github.com/abwalfdlbadamy8-web/haft-ghalam \
-  bash scripts/deploy-render.sh
-```
-
-## حذف پیش‌نمایش عمومی (در صورت نیاز)
-
-https://github.com/abwalfdlbadamy8-web/haft-ghalam-demo/settings → Delete this repository
+## بدون کارت بین‌المللی
+در `render.yaml` مقدار `plan: starter` → `plan: free` و بلوک `disk:` را حذف کنید
+(سایت بالا می‌آید اما داده پایدار نیست) — یا مسیر ایرانی: `docs/HOSTING.md` → لیارا.
